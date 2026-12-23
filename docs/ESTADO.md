@@ -26,6 +26,10 @@ Pasta oficial: `C:\Jogos\corrida`.
 ## Próximo passo
 
 1. Rafael escolhe o modelo do hatch entre as opções apresentadas. Não baixar sem ok.
+   Todos no Sketchfab, CC-BY 4.0 conferida (exige crédito); baixar pede login do Rafael:
+   - Milano 95 (recomendado: genérico, 4 rodas soltas, 18 mil triângulos): `122a22d210234596ad23623588d0d166`
+   - Yugo Koral 45 (carro real, 53 mil): `f5d14e34c9064b49b943e0c4a3add6ca`
+   - Fiat Uno 2001 (carro real, 110 mil): `cf685e42e7b54f348f6d5c145f1175dc`
 2. Depois: preparar no Blender, pintura, pista, som, HUD e fantasma (ver `ROADMAP.md`).
 3. Ajuste de direção: `assistencias.gd`, `entrada_jogador.gd`, arquivo do carro e `camera_carro.gd`.
 4. Envio só de documentação: `[skip ci]` na mensagem do commit.
