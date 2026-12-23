@@ -10,6 +10,7 @@ const FOTOS := [
 	["curva", 9.0, null, null],
 	["capo", 3.0, null, null],
 	["menu", 0.5, null, null],
+	["configuracoes", 0.5, null, null],
 ]
 
 var ativa := false
@@ -46,6 +47,8 @@ func _executar(pasta: String) -> void:
 			do_jogo.modo = CameraCarro.Modo.CAPO
 		if foto[0] == "menu":
 			get_tree().current_scene.call("_pausar")
+		if foto[0] == "configuracoes":
+			get_tree().current_scene.get("_menu").call("abrir_configuracoes")
 		medidas[foto[0]] = await _medir(foto[1])
 		await RenderingServer.frame_post_draw
 		if get_viewport().get_texture().get_image().save_png(pasta.path_join("%s_%s.png" % [foto[0], metodo])) != OK:

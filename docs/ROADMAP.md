@@ -34,7 +34,16 @@ Aprovado em 2026-12-23. O Rafael dirigiu e achou bom em 2026-12-23.
 
 ## Fase 2. Fatia bonita — passa se: a captura convence e roda a 60 fps no APK
 
-- [ ] 1 carro de rua iniciante, com estilo, e 1 pista com qualidade final, som, HUD e contrarrelógio
+Aprovada em 2026-12-23. Um carro e uma pista; mais carros vêm nas fases 3, 4, 5 e 7.
+
+- [x] 1. Volante como padrão; tela de configurações com salvar e restaurar
+- [ ] 2. Escolher o modelo do hatch (3 a 5 opções gratuitas; o Rafael decide)
+- [ ] 3. Preparar o carro no Blender: marcas, rodas, vidros, luzes, LODs
+- [ ] 4. Pintura metálica, vidros, faróis e reflexos
+- [ ] 5. Pista: asfalto, zebras, vegetação, arquibancadas, placas
+- [ ] 6. Luz de fim de tarde, céu e correção de cor
+- [ ] 7. Som do motor melhor, HUD definitivo e contrarrelógio com fantasma
+- [ ] 8. Build e teste no S22 a 60 fps
 
 ## Fase 3. Corrida — passa se: corrida completa e disputada, sem travar
 

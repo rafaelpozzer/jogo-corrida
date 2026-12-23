@@ -70,7 +70,9 @@ func _pausar() -> void:
 
 func _notification(o_que: int) -> void:
 	# No Android, o botão voltar e a troca de aplicativo pausam o jogo.
-	if o_que == NOTIFICATION_APPLICATION_PAUSED or o_que == NOTIFICATION_WM_GO_BACK_REQUEST:
+	if o_que == NOTIFICATION_WM_GO_BACK_REQUEST and get_tree().paused:
+		_menu.fechar_configuracoes()
+	elif o_que == NOTIFICATION_APPLICATION_PAUSED or o_que == NOTIFICATION_WM_GO_BACK_REQUEST:
 		_pausar()
 
 

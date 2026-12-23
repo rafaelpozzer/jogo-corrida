@@ -20,3 +20,4 @@ Só acrescentar.
 | 2026-12-23 | Rotação da roda por passo implícito, com 3 subpassos | A rigidez do pneu torna a integração direta instável em baixa velocidade | Subir a física acima de 120 Hz |
 | 2026-12-23 | Pista gerada antes e salva em arquivo | Gerar ao abrir atrasaria o início no celular | Gerar em tempo de execução |
 | 2026-12-23 | Primeiro carro: hatch de tração dianteira, 75 cv, 900 kg | Aprovado pelo Rafael; perdoa erros de iniciante | Tração traseira |
+| 2026-12-23 | Volante na tela é o controle padrão; inclinação e botões nas configurações | O Rafael preferiu volante e inclinação aos botões | Botões como padrão |

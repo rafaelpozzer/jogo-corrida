@@ -2,9 +2,9 @@
 
 Atualizado em 2026-12-23. Máximo de 80 linhas; reescrever, não acumular.
 
-**Fase atual:** 1 (Direção), versão 0.1.0 construída. O Rafael dirigiu e achou bom:
-não trava e obedece aos comandos (2026-12-23). **Fase 2 proposta; aguardando o ok dele para começar.**
-Pasta oficial: `C:\Jogos\corrida`. Fase 0 aprovada em 2026-12-23.
+**Fase atual:** 2 (Fatia bonita), aprovada em 2026-12-23. Fases 0 e 1 concluídas.
+Versão 0.1.1: volante como padrão, tela de configurações com salvar e restaurar.
+Pasta oficial: `C:\Jogos\corrida`.
 
 ## O que funciona
 
@@ -14,18 +14,20 @@ Pasta oficial: `C:\Jogos\corrida`. Fase 0 aprovada em 2026-12-23.
 - Controles: botões, volante, inclinação, teclado e controle Bluetooth. Menu, painel, som e vibração.
 - Capturas em `docs/capturas/`. Neste PC, 100 a 220 fps, até 97 draw calls e 209 mil triângulos.
 
+## O que o Rafael disse (2026-12-23)
+
+- Dirigiu no S22 com mais de 60 fps. Som do motor aceitável.
+- Gostou muito mais do volante e da inclinação do que dos botões.
+
 ## Ainda não verificado
 
-- Em aparelho real: fps no S22, sentido da inclinação, vibração e controle Bluetooth.
-- Som: sintetizado e nunca ouvido por ninguém; só foi conferido que toca sem erro.
-- Inclinação no navegador pode não funcionar.
+- Vibração e controle Bluetooth. Inclinação no navegador pode não funcionar.
 
 ## Próximo passo
 
-1. Só com o ok do Rafael, começar a Fase 2: buscar 3 a 5 modelos de carro gratuitos e apresentar (não baixar sem ok).
-2. Ele não disse em qual aparelho dirigiu nem comentou fps, som, inclinação e vibração: perguntar quando der.
-3. Ajuste de direção, se ele pedir: `assistencias.gd` e `entrada_jogador.gd` (vira pouco ou demais); aderência,
-   barra e queda_apos_pico no arquivo do carro (escorrega); `camera_carro.gd` (câmera).
+1. Rafael escolhe o modelo do hatch entre as opções apresentadas. Não baixar sem ok.
+2. Depois: preparar no Blender, pintura, pista, som, HUD e fantasma (ver `ROADMAP.md`).
+3. Ajuste de direção: `assistencias.gd`, `entrada_jogador.gd`, arquivo do carro e `camera_carro.gd`.
 4. Envio só de documentação: `[skip ci]` na mensagem do commit.
 
 ## Links

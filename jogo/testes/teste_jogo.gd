@@ -14,7 +14,11 @@ func _ready() -> void:
 
 func _executar() -> void:
 	print("== jogo completo")
-	# Começa das preferências de fábrica, sem gravar por cima das do usuário.
+	# Grava em arquivo próprio, sem mexer nas preferências do usuário.
+	Config.caminho = "user://teste_config.cfg"
+	Config.restaurar_padrao()
+	_checar(Config.controle == Config.Controle.VOLANTE, "volante é o padrão")
+	_preferencias()
 	Config.controle = Config.Controle.BOTOES
 	Config.sensibilidade = 1.0
 	Config.automatico = true
@@ -25,6 +29,7 @@ func _executar() -> void:
 	_toque.show()
 	_checar(get_tree().paused, "abre no menu, pausado")
 	_checar(_jogo.camera.global_position.distance_to(_carro.global_position) < 9.0, "câmera já está atrás do carro no menu")
+	_telas()
 	_jogo._menu.dirigir.emit()
 	_checar(not get_tree().paused, "botão Dirigir começa")
 	await _passos(60)
@@ -62,6 +67,45 @@ func _executar() -> void:
 	await _muro()
 	print("FALHAS: ", _falhas)
 	get_tree().quit(1 if _falhas else 0)
+
+
+## Fechar e abrir o jogo precisa manter o que o jogador escolheu.
+func _preferencias() -> void:
+	Config.controle = Config.Controle.INCLINACAO
+	Config.sensibilidade = 1.25
+	Config.recorde = 99.0
+	Config.salvar()
+	Config.controle = Config.Controle.VOLANTE
+	Config.sensibilidade = 1.0
+	Config.carregar()
+	_checar(Config.controle == Config.Controle.INCLINACAO and is_equal_approx(Config.sensibilidade, 1.25),
+		"configuração salva volta ao reabrir")
+	Config.controle = Config.Controle.BOTOES
+	Config.salvar()
+	Config.carregar()
+	_checar(Config.controle == Config.Controle.BOTOES, "botões escolhidos continuam botões")
+	var antigo := ConfigFile.new()
+	antigo.set_value("arquivo", "versao", 1)
+	antigo.set_value("jogo", "controle", Config.Controle.BOTOES)
+	antigo.save(Config.caminho)
+	Config.carregar()
+	_checar(Config.controle == Config.Controle.VOLANTE, "versão antiga passa para o volante")
+	Config.sensibilidade = 0.6
+	Config.restaurar_padrao()
+	_checar(is_equal_approx(Config.sensibilidade, 1.0) and Config.recorde == 99.0, "restaurar padrão mantém o recorde")
+	Config.recorde = 0.0
+
+
+func _telas() -> void:
+	var menu: Menu = _jogo._menu
+	menu.abrir_configuracoes()
+	menu._modos[1].pressed.emit()
+	_checar(menu._ajustes.visible and Config.controle == Config.Controle.INCLINACAO, "configurações trocam o controle")
+	menu._restaurar()
+	_checar(menu._modos[0].button_pressed and not menu._modos[1].button_pressed, "restaurar marca o volante na tela")
+	menu._salvar_e_voltar()
+	_checar(menu._inicio.visible and not menu._ajustes.visible, "Salvar e voltar retorna ao início")
+	Config.controle = Config.Controle.BOTOES
 
 
 ## Joga o carro contra o guard-rail a 120 km/h: não pode atravessar nem sair voando.

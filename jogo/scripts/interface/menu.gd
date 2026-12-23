@@ -1,15 +1,27 @@
 class_name Menu
 extends Control
-## Menu de início e pausa: forma de dirigir, sensibilidade e ajudas.
+## Menu de início e pausa, com a tela de configurações. Cada mudança é gravada na hora.
 
 signal dirigir
 
 const LARANJA := Color(0.95, 0.45, 0.05)
 
+const MODOS := [
+	[Config.Controle.VOLANTE, "Volante", "Apoie o dedão esquerdo em qualquer ponto da esquerda e arraste para os lados."],
+	[Config.Controle.INCLINACAO, "Inclinar o celular",
+		"Gire o celular como um volante. Funciona no aplicativo; no navegador pode não funcionar."],
+	[Config.Controle.BOTOES, "Botões", "Setas à esquerda, pedais à direita. No computador: WASD ou setas, espaço, R e C."],
+]
+
+var _inicio := VBoxContainer.new()
+var _ajustes := VBoxContainer.new()
 var _titulo: Label
+var _resumo: Label
 var _botao: Button
 var _modos: Array[Button] = []
 var _dica: Label
+## Funções que copiam o valor de Config para cada controle da tela.
+var _atualizar: Array[Callable] = []
 
 
 func _ready() -> void:
@@ -23,67 +35,127 @@ func _ready() -> void:
 	var centro := CenterContainer.new()
 	centro.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(centro)
-	var coluna := VBoxContainer.new()
-	coluna.custom_minimum_size.x = 1080
-	coluna.add_theme_constant_override("separation", 16)
-	centro.add_child(coluna)
-	_titulo = _rotulo(coluna, "Como você quer dirigir?", 38)
-	_criar_modos(coluna)
-	_dica = _rotulo(coluna, "", 21)
-	_dica.modulate.a = 0.7
-	_criar_deslizante(coluna, "Sensibilidade da direção", 0.5, 1.5, "sensibilidade")
-	_criar_deslizante(coluna, "Volume", 0.0, 1.0, "volume")
-	var grade := GridContainer.new()
-	grade.columns = 3
-	grade.add_theme_constant_override("h_separation", 14)
-	grade.add_theme_constant_override("v_separation", 12)
-	coluna.add_child(grade)
-	for item: Array in [["Freio ABS", "abs_ligado"], ["Controle de tração", "tracao"], ["Estabilidade", "estabilidade"],
-			["Ajuda na direção", "ajuda_direcao"], ["Câmbio automático", "automatico"], ["Vibração", "vibracao"]]:
-		_criar_chave(grade, item[0], item[1])
-	_botao = Button.new()
-	_botao.text = "Dirigir"
-	_botao.custom_minimum_size.y = 84
-	_botao.add_theme_font_size_override("font_size", 34)
-	_botao.add_theme_stylebox_override("normal", _caixa(LARANJA))
-	_botao.add_theme_stylebox_override("hover", _caixa(LARANJA.lightened(0.1)))
-	_botao.add_theme_stylebox_override("pressed", _caixa(LARANJA.darkened(0.2)))
-	_botao.pressed.connect(func() -> void: dirigir.emit())
-	coluna.add_child(_botao)
-	_marcar_modo()
+	for coluna: VBoxContainer in [_inicio, _ajustes]:
+		coluna.add_theme_constant_override("separation", 16)
+		centro.add_child(coluna)
+	_inicio.custom_minimum_size.x = 620
+	_ajustes.custom_minimum_size.x = 1080
+	_montar_inicio()
+	_montar_ajustes()
+	fechar_configuracoes()
 
 
 func abrir_pausa() -> void:
 	_titulo.text = "Pausa"
 	_botao.text = "Continuar"
+	fechar_configuracoes()
 	show()
+
+
+func abrir_configuracoes() -> void:
+	for f in _atualizar:
+		f.call()
+	_inicio.hide()
+	_ajustes.show()
+
+
+func fechar_configuracoes() -> void:
+	_ajustes.hide()
+	_inicio.show()
+	_resumo.text = "Direção: %s. %s" % [_modo_atual()[1], _modo_atual()[2]]
+
+
+func _montar_inicio() -> void:
+	_titulo = _rotulo(_inicio, "Treino livre", 46)
+	_titulo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_botao = _criar_botao(_inicio, "Dirigir", true, func() -> void: dirigir.emit())
+	_criar_botao(_inicio, "Configurações", false, abrir_configuracoes)
+	_resumo = _rotulo(_inicio, "", 21)
+	_resumo.modulate.a = 0.7
+	_resumo.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_resumo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_resumo.custom_minimum_size.y = 64
+
+
+func _montar_ajustes() -> void:
+	_rotulo(_ajustes, "Configurações", 38)
+	_criar_modos(_ajustes)
+	_dica = _rotulo(_ajustes, "", 21)
+	_dica.modulate.a = 0.7
+	_criar_deslizante(_ajustes, "Sensibilidade da direção", 0.5, 1.5, "sensibilidade")
+	_criar_deslizante(_ajustes, "Volume", 0.0, 1.0, "volume")
+	var grade := GridContainer.new()
+	grade.columns = 3
+	grade.add_theme_constant_override("h_separation", 14)
+	grade.add_theme_constant_override("v_separation", 12)
+	_ajustes.add_child(grade)
+	for item: Array in [["Freio ABS", "abs_ligado"], ["Controle de tração", "tracao"], ["Estabilidade", "estabilidade"],
+			["Ajuda na direção", "ajuda_direcao"], ["Câmbio automático", "automatico"], ["Vibração", "vibracao"]]:
+		_criar_chave(grade, item[0], item[1])
+	var linha := HBoxContainer.new()
+	linha.add_theme_constant_override("separation", 14)
+	_ajustes.add_child(linha)
+	_criar_botao(linha, "Restaurar padrão", false, _restaurar)
+	_criar_botao(linha, "Salvar e voltar", true, _salvar_e_voltar)
+
+
+func _salvar_e_voltar() -> void:
+	Config.salvar()
+	fechar_configuracoes()
+
+
+func _restaurar() -> void:
+	Config.restaurar_padrao()
+	for f in _atualizar:
+		f.call()
+
+
+func _criar_botao(pai: Node, texto: String, destaque: bool, acao: Callable) -> Button:
+	var b := Button.new()
+	b.text = texto
+	b.custom_minimum_size.y = 84
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	b.add_theme_font_size_override("font_size", 32)
+	if destaque:
+		b.add_theme_stylebox_override("normal", _caixa(LARANJA))
+		b.add_theme_stylebox_override("hover", _caixa(LARANJA.lightened(0.1)))
+		b.add_theme_stylebox_override("pressed", _caixa(LARANJA.darkened(0.2)))
+	b.pressed.connect(acao)
+	pai.add_child(b)
+	return b
 
 
 func _criar_modos(pai: Node) -> void:
 	var linha := HBoxContainer.new()
 	linha.add_theme_constant_override("separation", 14)
 	pai.add_child(linha)
-	for i in 3:
+	for modo: Array in MODOS:
 		var b := Button.new()
-		b.text = ["Botões", "Volante", "Inclinar o celular"][i]
+		b.text = modo[1]
 		b.toggle_mode = true
 		b.custom_minimum_size.y = 84
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.add_theme_font_size_override("font_size", 28)
 		b.pressed.connect(func() -> void:
-			Config.controle = i
+			Config.controle = modo[0]
 			Config.salvar()
 			_marcar_modo())
 		linha.add_child(b)
 		_modos.append(b)
+	_atualizar.append(_marcar_modo)
 
 
 func _marcar_modo() -> void:
-	for i in 3:
-		_modos[i].set_pressed_no_signal(i == Config.controle)
-	_dica.text = ["Setas à esquerda, pedais à direita. No computador: WASD ou setas, espaço, R e C.",
-		"Apoie o dedão esquerdo em qualquer ponto da esquerda e arraste para os lados.",
-		"Gire o celular como um volante. Funciona no aplicativo; no navegador pode não funcionar."][Config.controle]
+	for i in MODOS.size():
+		_modos[i].set_pressed_no_signal(MODOS[i][0] == Config.controle)
+	_dica.text = _modo_atual()[2]
+
+
+func _modo_atual() -> Array:
+	for modo: Array in MODOS:
+		if modo[0] == Config.controle:
+			return modo
+	return MODOS[0]
 
 
 func _criar_deslizante(pai: Node, texto: String, de: float, ate: float, campo: String) -> void:
@@ -105,6 +177,9 @@ func _criar_deslizante(pai: Node, texto: String, de: float, ate: float, campo: S
 		Config.set(campo, v)
 		valor.text = "%d%%" % roundi(v * 100)
 		Config.salvar())
+	_atualizar.append(func() -> void:
+		s.set_value_no_signal(Config.get(campo))
+		valor.text = "%d%%" % roundi(s.value * 100))
 
 
 func _criar_chave(pai: Node, texto: String, campo: String) -> void:
@@ -120,6 +195,9 @@ func _criar_chave(pai: Node, texto: String, campo: String) -> void:
 		escrever.call(ligado)
 		Config.salvar())
 	pai.add_child(b)
+	_atualizar.append(func() -> void:
+		b.set_pressed_no_signal(Config.get(campo))
+		escrever.call(b.button_pressed))
 
 
 func _rotulo(pai: Node, texto: String, tamanho: int) -> Label:
