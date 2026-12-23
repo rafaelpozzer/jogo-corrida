@@ -42,5 +42,6 @@ Pasta oficial: `C:\Jogos\corrida`. Fase 0 aprovada em 2026-12-23.
 
 ## Riscos abertos
 
+- O navegador guarda a versão web por até 10 minutos: depois de publicar, recarregar sem cache.
 - O painel do navegador oculto limita a página a 1 fps: não medir desempenho por ele.
 - A cópia antiga no OneDrive está desatualizada; o Rafael pode apagá-la.
