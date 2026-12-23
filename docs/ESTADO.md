@@ -2,7 +2,7 @@
 
 Atualizado em 2026-12-23. Máximo de 80 linhas; reescrever, não acumular.
 
-**Fase atual:** 2 (Fatia bonita), aprovada em 2026-12-23. Fases 0 e 1 concluídas.
+**Fase atual:** Fases 0, 1 e 2 concluídas e aprovadas (2026-12-23). Fase 3 (Corrida) ainda não autorizada a começar.
 Versão 0.1.5: som do motor refeito, painel novo com mini-mapa e contrarrelógio com fantasma da melhor volta.
 Pasta oficial: `C:\Jogos\corrida`.
 
@@ -38,7 +38,7 @@ Pasta oficial: `C:\Jogos\corrida`.
 
 ## Próximo passo
 
-1. Item 8 do `ROADMAP.md`: teste da Fase 2 no S22 e parar para aprovação.
+1. Quando o Rafael mandar, item 1 da Fase 3 no `ROADMAP.md`: oito carros na pista e medir fps no S22 (é o maior risco).
 2. Defeitos visuais que sobraram: interior escuro e com textura borrada (limite do modelo); na web o carro quase não
    reflete a pista e as árvores são mais claras que no Android.
 3. Ajuste de direção: `assistencias.gd`, `entrada_jogador.gd`, arquivo do carro e `camera_carro.gd`.
