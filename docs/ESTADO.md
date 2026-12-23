@@ -2,13 +2,13 @@
 
 Atualizado em 2026-12-23. Máximo de 80 linhas; reescrever, não acumular.
 
-**Fase atual:** 0 (Base), construída; falta o teste do Rafael no celular. Pasta oficial: `C:\Jogos\corrida`.
+**Fase atual:** 0 (Base) aprovada em 2026-12-23. Fase 1 (Direção) planejada, **ainda sem ok para executar**. Pasta oficial: `C:\Jogos\corrida`.
 
 ## O que funciona
 
 - Cena simples: chão, sol com sombra, anel girando a 120 Hz com interpolação, fps, botão de toque.
 - `tools/capturar.sh` e `tools/exportar.sh`. Web testada no navegador deste PC (abre e o botão responde).
-- APK arm64 de 27 MB, assinado com chave de teste; assinatura verificada. Ainda não aberto em celular.
+- APK arm64 de 27 MB, assinado com chave de teste; assinatura verificada. Web e APK abriram no Galaxy S22 (fps não informado).
 - Automação do GitHub: gera e publica web e APK em cerca de 1 minuto. Site público testado neste PC a 61 fps.
 - Link web: https://rafaelpozzer.github.io/jogo-corrida/
 - APK: https://github.com/rafaelpozzer/jogo-corrida/releases/download/teste/corrida.apk
@@ -16,11 +16,11 @@ Atualizado em 2026-12-23. Máximo de 80 linhas; reescrever, não acumular.
 
 ## Tarefa em andamento
 
-- Aguardando o Rafael abrir o link e o APK no Galaxy S22 e aprovar a Fase 0.
+- Aguardando o ok do Rafael para o plano da Fase 1, em `ROADMAP.md`.
 
 ## Próximo passo
 
-1. Se algo falhar no celular, corrigir. Se aprovar, marcar a fase no `ROADMAP.md` e apresentar o plano da Fase 1.
+1. Com o ok, começar pela tarefa 1 da Fase 1 (dados do carro iniciante). Ler a seção 1 do `DESIGN.md`.
 2. Envio só de documentação: usar `[skip ci]` na mensagem do commit para não gerar build à toa.
 
 ## Respostas do Rafael
