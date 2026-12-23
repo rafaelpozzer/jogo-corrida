@@ -24,6 +24,7 @@ func _executar() -> void:
 	_toque = _jogo._toque
 	_toque.show()
 	_checar(get_tree().paused, "abre no menu, pausado")
+	_checar(_jogo.camera.global_position.distance_to(_carro.global_position) < 9.0, "câmera já está atrás do carro no menu")
 	_jogo._menu.dirigir.emit()
 	_checar(not get_tree().paused, "botão Dirigir começa")
 	await _passos(60)

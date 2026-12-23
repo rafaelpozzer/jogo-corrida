@@ -30,6 +30,8 @@ func recolocar() -> void:
 	_guinada = _angulo(-t.basis.z)
 	_altura = t.origin.y
 	_recuo = 0.0
+	# Posiciona já: no menu o jogo está pausado e _process não roda.
+	_process(0.0)
 
 
 func _process(dt: float) -> void:
