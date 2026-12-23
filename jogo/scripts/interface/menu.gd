@@ -1,6 +1,6 @@
 class_name Menu
 extends Control
-## Menu de início e pausa, com a tela de configurações. Cada mudança é gravada na hora.
+## Menu de início e pausa, com as telas de configurações e de créditos. Cada mudança é gravada na hora.
 
 signal dirigir
 
@@ -13,8 +13,17 @@ const MODOS := [
 	[Config.Controle.BOTOES, "Botões", "Setas à esquerda, pedais à direita. No computador: WASD ou setas, espaço, R e C."],
 ]
 
+## Exigido pelas licenças: manter igual ao docs/ASSETS.md.
+const CREDITOS := [
+	["Carro", "Baseado em \"Milano '95 - Low poly model\", de Daniel Zhabotinsky, licença CC BY 4.0. "
+		+ "Modificado: sem placas e emblemas, com nova pintura.\n"
+		+ "sketchfab.com/3d-models/122a22d210234596ad23623588d0d166\ncreativecommons.org/licenses/by/4.0"],
+	["Motor do jogo", "Godot Engine, licença MIT. godotengine.org/license"],
+]
+
 var _inicio := VBoxContainer.new()
 var _ajustes := VBoxContainer.new()
+var _creditos := VBoxContainer.new()
 var _titulo: Label
 var _resumo: Label
 var _botao: Button
@@ -35,13 +44,15 @@ func _ready() -> void:
 	var centro := CenterContainer.new()
 	centro.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(centro)
-	for coluna: VBoxContainer in [_inicio, _ajustes]:
+	for coluna: VBoxContainer in [_inicio, _ajustes, _creditos]:
 		coluna.add_theme_constant_override("separation", 16)
 		centro.add_child(coluna)
 	_inicio.custom_minimum_size.x = 620
 	_ajustes.custom_minimum_size.x = 1080
+	_creditos.custom_minimum_size.x = 900
 	_montar_inicio()
 	_montar_ajustes()
+	_montar_creditos()
 	fechar_configuracoes()
 
 
@@ -59,8 +70,15 @@ func abrir_configuracoes() -> void:
 	_ajustes.show()
 
 
+func abrir_creditos() -> void:
+	_inicio.hide()
+	_ajustes.hide()
+	_creditos.show()
+
+
 func fechar_configuracoes() -> void:
 	_ajustes.hide()
+	_creditos.hide()
 	_inicio.show()
 	_resumo.text = "Direção: %s. %s" % [_modo_atual()[1], _modo_atual()[2]]
 
@@ -70,6 +88,7 @@ func _montar_inicio() -> void:
 	_titulo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_botao = _criar_botao(_inicio, "Dirigir", true, func() -> void: dirigir.emit())
 	_criar_botao(_inicio, "Configurações", false, abrir_configuracoes)
+	_criar_botao(_inicio, "Créditos", false, abrir_creditos)
 	_resumo = _rotulo(_inicio, "", 21)
 	_resumo.modulate.a = 0.7
 	_resumo.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -97,6 +116,16 @@ func _montar_ajustes() -> void:
 	_ajustes.add_child(linha)
 	_criar_botao(linha, "Restaurar padrão", false, _restaurar)
 	_criar_botao(linha, "Salvar e voltar", true, _salvar_e_voltar)
+
+
+func _montar_creditos() -> void:
+	_rotulo(_creditos, "Créditos", 38)
+	for c: Array in CREDITOS:
+		_rotulo(_creditos, c[0], 26)
+		var texto := _rotulo(_creditos, c[1], 21)
+		texto.modulate.a = 0.75
+		texto.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_criar_botao(_creditos, "Voltar", true, fechar_configuracoes)
 
 
 func _salvar_e_voltar() -> void:

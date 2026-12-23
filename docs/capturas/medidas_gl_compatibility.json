@@ -1,46 +1,76 @@
 {
 	"fotos": {
 		"capo": {
-			"draw_calls": 65,
-			"fisica_ms": 3.33,
-			"fps_sem_vsync": 160,
-			"triangulos": 203733
+			"draw_calls": 78,
+			"fisica_ms": 2.8,
+			"fps_sem_vsync": 118,
+			"triangulos": 232699
 		},
 		"configuracoes": {
-			"draw_calls": 101,
-			"fisica_ms": 3.46,
-			"fps_sem_vsync": 168,
-			"triangulos": 207917
+			"draw_calls": 112,
+			"fisica_ms": 6.09,
+			"fps_sem_vsync": 121,
+			"triangulos": 236243
+		},
+		"creditos": {
+			"draw_calls": 86,
+			"fisica_ms": 2.18,
+			"fps_sem_vsync": 120,
+			"triangulos": 233367
 		},
 		"curva": {
-			"draw_calls": 75,
-			"fisica_ms": 3.28,
-			"fps_sem_vsync": 142,
-			"triangulos": 206341
+			"draw_calls": 86,
+			"fisica_ms": 2.57,
+			"fps_sem_vsync": 119,
+			"triangulos": 238763
+		},
+		"detalhe": {
+			"draw_calls": 86,
+			"fisica_ms": 1.9,
+			"fps_sem_vsync": 113,
+			"triangulos": 238759
+		},
+		"freio": {
+			"draw_calls": 86,
+			"fisica_ms": 2.42,
+			"fps_sem_vsync": 106,
+			"triangulos": 238759
 		},
 		"frente": {
-			"draw_calls": 75,
-			"fisica_ms": 2.94,
-			"fps_sem_vsync": 152,
-			"triangulos": 206341
+			"draw_calls": 86,
+			"fisica_ms": 2.62,
+			"fps_sem_vsync": 105,
+			"triangulos": 238763
+		},
+		"interior": {
+			"draw_calls": 89,
+			"fisica_ms": 1.9,
+			"fps_sem_vsync": 68,
+			"triangulos": 248663
+		},
+		"lado": {
+			"draw_calls": 93,
+			"fisica_ms": 2.62,
+			"fps_sem_vsync": 120,
+			"triangulos": 252667
 		},
 		"menu": {
-			"draw_calls": 74,
-			"fisica_ms": 3.16,
-			"fps_sem_vsync": 159,
-			"triangulos": 204799
+			"draw_calls": 87,
+			"fisica_ms": 4.17,
+			"fps_sem_vsync": 130,
+			"triangulos": 233247
 		},
 		"perseguicao": {
-			"draw_calls": 82,
-			"fisica_ms": 3.4,
-			"fps_sem_vsync": 138,
-			"triangulos": 207971
+			"draw_calls": 98,
+			"fisica_ms": 2.64,
+			"fps_sem_vsync": 104,
+			"triangulos": 256628
 		},
 		"traseira": {
-			"draw_calls": 77,
-			"fisica_ms": 3.55,
-			"fps_sem_vsync": 143,
-			"triangulos": 206681
+			"draw_calls": 93,
+			"fisica_ms": 2.22,
+			"fps_sem_vsync": 112,
+			"triangulos": 252363
 		}
 	},
 	"resolucao": "(1280.0, 720.0)",

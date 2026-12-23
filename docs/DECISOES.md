@@ -22,3 +22,5 @@ Só acrescentar.
 | 2026-12-23 | Primeiro carro: hatch de tração dianteira, 75 cv, 900 kg | Aprovado pelo Rafael; perdoa erros de iniciante | Tração traseira |
 | 2026-12-23 | Volante na tela é o controle padrão; inclinação e botões nas configurações | O Rafael preferiu volante e inclinação aos botões | Botões como padrão |
 | 2026-12-23 | Modelo do hatch: Milano 95, CC-BY 4.0 | Escolha do Rafael; desenho genérico, sem copiar carro real | Yugo Koral 45, Fiat Uno 2001 |
+| 2026-12-23 | Física mantém as medidas antigas; a roda do modelo é escalada para o raio da física | O Rafael gostou da direção e a diferença é de cerca de 1 cm | Ajustar a física ao modelo |
+| 2026-12-23 | GLB original guardado em `arte/`, fora do projeto Godot | O preparo pode ser refeito por script, sem pesar no jogo | Guardar só o resultado |

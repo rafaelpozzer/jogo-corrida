@@ -7,10 +7,15 @@ const FOTOS := [
 	["perseguicao", 4.0, null, null],
 	["frente", 2.5, Vector3(-2.7, 1.1, -4.0), Vector3(0, 0.6, 0)],
 	["traseira", 0.2, Vector3(2.9, 1.3, 4.6), Vector3(0, 0.6, 0.4)],
-	["curva", 9.0, null, null],
+	["lado", 1.0, Vector3(-4.6, 0.9, 0.2), Vector3(0, 0.62, 0.2)],
+	["detalhe", 1.0, Vector3(-1.5, 0.75, -2.5), Vector3(-0.5, 0.5, -1.1)],
+	["interior", 1.0, Vector3(-0.22, 1.12, 0.42), Vector3(-0.3, 0.85, -0.3)],
+	["freio", 0.3, Vector3(2.2, 1.2, 4.4), Vector3(0, 0.7, 0.4)],
+	["curva", 6.0, null, null],
 	["capo", 3.0, null, null],
 	["menu", 0.5, null, null],
 	["configuracoes", 0.5, null, null],
+	["creditos", 0.5, null, null],
 ]
 
 var ativa := false
@@ -43,12 +48,16 @@ func _executar(pasta: String) -> void:
 		else:
 			livre.look_at_from_position(do_jogo.carro.to_global(foto[2]), do_jogo.carro.to_global(foto[3]))
 			livre.make_current()
+		if foto[0] == "freio":
+			await _esperar_freada(do_jogo.carro)
 		if foto[0] == "capo":
 			do_jogo.modo = CameraCarro.Modo.CAPO
 		if foto[0] == "menu":
 			get_tree().current_scene.call("_pausar")
 		if foto[0] == "configuracoes":
 			get_tree().current_scene.get("_menu").call("abrir_configuracoes")
+		if foto[0] == "creditos":
+			get_tree().current_scene.get("_menu").call("abrir_creditos")
 		medidas[foto[0]] = await _medir(foto[1])
 		await RenderingServer.frame_post_draw
 		if get_viewport().get_texture().get_image().save_png(pasta.path_join("%s_%s.png" % [foto[0], metodo])) != OK:
@@ -65,6 +74,12 @@ func _executar(pasta: String) -> void:
 		saida.close()
 	print("CAPTURA ", metodo, " ", JSON.stringify(medidas))
 	get_tree().quit(1 if erros > 0 else 0)
+
+
+func _esperar_freada(carro: Carro) -> void:
+	var limite := Time.get_ticks_msec() + 15000
+	while carro.entrada.freio < 0.3 and Time.get_ticks_msec() < limite:
+		await get_tree().process_frame
 
 
 func _medir(segundos: float) -> Dictionary:

@@ -72,7 +72,8 @@ Se algo não der para fazer com qualidade, diga cedo e proponha a melhor alterna
 | `docs/ASSETS.md` | Origem e licença de cada asset |
 | `PROMPT_JOGO_CORRIDA_v2.md` | Documento original; não precisa ser relido |
 | `jogo/` | Projeto Godot (cenas, scripts, materiais) |
-| `tools/` | Comandos em bash e, no futuro, scripts do Blender |
+| `arte/` | Modelos originais, fora do jogo |
+| `tools/` | Comandos em bash e scripts do Blender |
 | `.github/workflows/build.yml` | Gera link web e APK a cada envio para `main` |
 
 ## Comandos (Git Bash, na raiz)
@@ -81,5 +82,6 @@ Se algo não der para fazer com qualidade, diga cedo e proponha a melhor alterna
 - `bash tools/exportar.sh [web|android]`: gera `build/web` e `build/corrida.apk` (cerca de 30 s cada).
 - `bash tools/testar.sh`: física, pista e jogo com toques simulados (cerca de 20 s). Rodar após mexer em física ou entrada.
 - `bash tools/gerar_pista.sh`: regera a pista a partir de `jogo/ferramentas/gerar_pista.gd`.
+- `bash tools/preparar_carro.sh`: refaz o carro no Blender a partir de `arte/` (cerca de 10 s).
 - `node tools/servir.mjs`: abre a versão web em http://localhost:8060.
 - Godot: `C:\Jogos\ferramentas\godot\Godot_v4.8-stable_win64_console.exe`; outro caminho pela variável `GODOT`.

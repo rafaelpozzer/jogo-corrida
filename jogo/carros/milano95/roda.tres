@@ -1,0 +1,14 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://carros/milano95/roda_cor.png" id="1"]
+[ext_resource type="Texture2D" path="res://carros/milano95/roda_orm.png" id="2"]
+
+[resource]
+albedo_texture = ExtResource("1")
+ao_enabled = true
+ao_texture = ExtResource("2")
+roughness_texture = ExtResource("2")
+roughness_texture_channel = 1
+metallic = 0.45
+metallic_texture = ExtResource("2")
+metallic_texture_channel = 2

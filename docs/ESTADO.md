@@ -3,7 +3,7 @@
 Atualizado em 2026-12-23. Máximo de 80 linhas; reescrever, não acumular.
 
 **Fase atual:** 2 (Fatia bonita), aprovada em 2026-12-23. Fases 0 e 1 concluídas.
-Versão 0.1.1: volante como padrão, tela de configurações com salvar e restaurar.
+Versão 0.1.2: o Milano 95 substitui o carro de blocos; tela de créditos no menu.
 Pasta oficial: `C:\Jogos\corrida`.
 
 ## O que funciona
@@ -12,7 +12,9 @@ Pasta oficial: `C:\Jogos\corrida`.
 - Física em `jogo/scripts/carro/`: `roda.gd` (suspensão e pneu), `transmissao.gd`, `assistencias.gd`, `carro.gd`.
 - Pista cinza de 1,66 km com zebra, grama, guard-rail e volta cronometrada. Piloto automático: 1:17.
 - Controles: botões, volante, inclinação, teclado e controle Bluetooth. Menu, painel, som e vibração.
-- Capturas em `docs/capturas/`. Neste PC, 100 a 220 fps, até 97 draw calls e 209 mil triângulos.
+- Carro: `arte/carros/milano95/original.glb` → `bash tools/preparar_carro.sh` → `jogo/carros/milano95/`. Cores nos `.tres`.
+  `visual_carro.gd` aplica o `.tres` com o nome do material, gira rodas e volante e acende o freio.
+- Capturas em `docs/capturas/`: cerca de 100 a 200 fps neste PC, até 112 draw calls e 257 mil triângulos.
 
 ## O que o Rafael disse (2026-12-23)
 
@@ -21,14 +23,14 @@ Pasta oficial: `C:\Jogos\corrida`.
 
 ## Ainda não verificado
 
+- Fps da 0.1.2 no S22 com o carro novo.
 - Vibração e controle Bluetooth. Inclinação no navegador pode não funcionar.
 
 ## Próximo passo
 
-1. Rafael escolheu o **Milano 95** (Daniel Zhabotinsky, CC-BY 4.0, 18 mil triângulos, 4 rodas soltas) e vai baixar o GLB
-   com o login dele: https://sketchfab.com/3d-models/milano-95-low-poly-model-122a22d210234596ad23623588d0d166
-   Ao receber: registrar em `ASSETS.md`, tirar emblemas e placas, creditar o autor no jogo. Ideia: amarelo com capô preto.
-2. Depois: preparar no Blender, pintura, pista, som, HUD e fantasma (ver `ROADMAP.md`).
+1. Item 5 do `ROADMAP.md`: pista (asfalto, zebras, vegetação, arquibancadas, placas). Depois luz, som, HUD e fantasma.
+2. Defeitos visuais a resolver com a luz: sombra azulada demais, que esverdeia o amarelo na web; interior escuro;
+   guard-rail estourado no sol; capô preto quase sem reflexo.
 3. Ajuste de direção: `assistencias.gd`, `entrada_jogador.gd`, arquivo do carro e `camera_carro.gd`.
 4. Envio só de documentação: `[skip ci]` na mensagem do commit.
 

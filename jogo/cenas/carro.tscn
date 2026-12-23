@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://scripts/carro/carro.gd" id="1"]
 [ext_resource type="Resource" path="res://dados/carros/hatch_iniciante.tres" id="2"]
 [ext_resource type="Script" path="res://scripts/carro/visual_carro.gd" id="3"]
+[ext_resource type="PackedScene" path="res://carros/milano95/milano95.glb" id="4"]
 
 [sub_resource type="PhysicsMaterial" id="mat"]
 friction = 0.15
@@ -25,3 +26,4 @@ shape = SubResource("caixa")
 [node name="Visual" type="Node3D" parent="." node_paths=PackedStringArray("carro")]
 script = ExtResource("3")
 carro = NodePath("..")
+modelo = ExtResource("4")
