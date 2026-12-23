@@ -2,7 +2,8 @@
 
 Atualizado em 2026-12-23. Máximo de 80 linhas; reescrever, não acumular.
 
-**Fase atual:** 1 (Direção), versão 0.1.0 construída. **Falta o Rafael dirigir no S22 e dizer o que sente.**
+**Fase atual:** 1 (Direção), versão 0.1.0 construída. O Rafael dirigiu e achou bom:
+não trava e obedece aos comandos (2026-12-23). **Fase 2 proposta; aguardando o ok dele para começar.**
 Pasta oficial: `C:\Jogos\corrida`. Fase 0 aprovada em 2026-12-23.
 
 ## O que funciona
@@ -21,12 +22,11 @@ Pasta oficial: `C:\Jogos\corrida`. Fase 0 aprovada em 2026-12-23.
 
 ## Próximo passo
 
-1. Receber a opinião do Rafael e ajustar. Onde mexer:
-   - vira pouco ou demais: `assistencias.gd` (angulo_direcao) e taxas em `entrada_jogador.gd`;
-   - escorrega: aderência, barra e queda_apos_pico no arquivo do carro;
-   - câmera: `camera_carro.gd`.
-2. Repetir até ele gostar de dirigir por 10 minutos. Só então propor a Fase 2.
-3. Envio só de documentação: `[skip ci]` na mensagem do commit.
+1. Só com o ok do Rafael, começar a Fase 2: buscar 3 a 5 modelos de carro gratuitos e apresentar (não baixar sem ok).
+2. Ele não disse em qual aparelho dirigiu nem comentou fps, som, inclinação e vibração: perguntar quando der.
+3. Ajuste de direção, se ele pedir: `assistencias.gd` e `entrada_jogador.gd` (vira pouco ou demais); aderência,
+   barra e queda_apos_pico no arquivo do carro (escorrega); `camera_carro.gd` (câmera).
+4. Envio só de documentação: `[skip ci]` na mensagem do commit.
 
 ## Links
 

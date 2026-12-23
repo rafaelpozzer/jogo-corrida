@@ -19,7 +19,7 @@ Ao fim de cada fase: build, link, até 10 linhas do que testar e parar até o Ra
 
 ## Fase 1. Direção — passa se: gostoso dirigir por 10 minutos
 
-Aprovado em 2026-12-23. Itens 1 a 9 construídos; falta o Rafael dirigir.
+Aprovado em 2026-12-23. O Rafael dirigiu e achou bom em 2026-12-23.
 
 - [x] 1. Dados do carro iniciante em `Resource`: massa, motor, câmbio, pneus, suspensão, freios
 - [x] 2. Física: quatro rodas por raycast, suspensão, pneus, motor, câmbio, diferencial, arrasto
@@ -30,7 +30,7 @@ Aprovado em 2026-12-23. Itens 1 a 9 construídos; falta o Rafael dirigir.
 - [x] 7. Toque: botões, volante virtual e inclinação, com sensibilidade ajustável; teclado no PC
 - [x] 8. ABS, controle de tração, estabilidade e câmbio automático, ligáveis no menu
 - [x] 9. Painel: velocidade, marcha, RPM, tempo de volta, botão de reiniciar; som simples de motor
-- [ ] 10. Build, teste do Rafael e rodadas de ajuste até ficar gostoso
+- [x] 10. Build, teste do Rafael e rodadas de ajuste até ficar gostoso
 
 ## Fase 2. Fatia bonita — passa se: a captura convence e roda a 60 fps no APK
 
