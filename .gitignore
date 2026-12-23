@@ -1,0 +1,10 @@
+.godot/
+build/
+*.keystore
+*.jks
+*.apk
+*.aab
+.claude/settings.local.json
+.env
+# Documento pessoal, fora do repositório público
+PROMPT_JOGO_CORRIDA_v2.md

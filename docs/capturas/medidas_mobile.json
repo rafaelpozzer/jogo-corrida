@@ -1,0 +1,16 @@
+{
+	"cameras": {
+		"alto": {
+			"draw_calls": 7,
+			"fps_sem_vsync": 262,
+			"triangulos": 27836
+		},
+		"frente": {
+			"draw_calls": 8,
+			"fps_sem_vsync": 268,
+			"triangulos": 46268
+		}
+	},
+	"resolucao": "(1280.0, 720.0)",
+	"video": "Intel(R) Iris(R) Xe Graphics"
+}
