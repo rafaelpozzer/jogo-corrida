@@ -2,40 +2,45 @@
 
 Atualizado em 2026-12-23. Máximo de 80 linhas; reescrever, não acumular.
 
-**Fase atual:** 0 (Base) aprovada em 2026-12-23. Fase 1 (Direção) planejada, **ainda sem ok para executar**. Pasta oficial: `C:\Jogos\corrida`.
+**Fase atual:** 1 (Direção), versão 0.1.0 construída. **Falta o Rafael dirigir no S22 e dizer o que sente.**
+Pasta oficial: `C:\Jogos\corrida`. Fase 0 aprovada em 2026-12-23.
 
 ## O que funciona
 
-- Cena simples: chão, sol com sombra, anel girando a 120 Hz com interpolação, fps, botão de toque.
-- `tools/capturar.sh` e `tools/exportar.sh`. Web testada no navegador deste PC (abre e o botão responde).
-- APK arm64 de 27 MB, assinado com chave de teste; assinatura verificada. Web e APK abriram no Galaxy S22 (fps não informado).
-- Automação do GitHub: gera e publica web e APK em cerca de 1 minuto. Site público testado neste PC a 61 fps.
-- Link web: https://rafaelpozzer.github.io/jogo-corrida/
-- APK: https://github.com/rafaelpozzer/jogo-corrida/releases/download/teste/corrida.apk
-- Medido neste PC a 1280x720: Mobile cerca de 265 fps, Compatibility cerca de 95 fps, até 14 draw calls.
+- Hatch iniciante: 0–100 em 12,0 s, 100–0 em 43 m, 168 km/h, 0,86 g. Dados em `jogo/dados/carros/`.
+- Física em `jogo/scripts/carro/`: `roda.gd` (suspensão e pneu), `transmissao.gd`, `assistencias.gd`, `carro.gd`.
+- Pista cinza de 1,66 km com zebra, grama, guard-rail e volta cronometrada. Piloto automático: 1:17.
+- Controles: botões, volante, inclinação, teclado e controle Bluetooth. Menu, painel, som e vibração.
+- Capturas em `docs/capturas/`. Neste PC, 100 a 220 fps, até 97 draw calls e 209 mil triângulos.
 
-## Tarefa em andamento
+## Ainda não verificado
 
-- Aguardando o ok do Rafael para o plano da Fase 1, em `ROADMAP.md`.
+- Em aparelho real: fps no S22, sentido da inclinação, vibração e controle Bluetooth.
+- Som: sintetizado e nunca ouvido por ninguém; só foi conferido que toca sem erro.
+- Inclinação no navegador pode não funcionar.
 
 ## Próximo passo
 
-1. Com o ok, começar pela tarefa 1 da Fase 1 (dados do carro iniciante). Ler a seção 1 do `DESIGN.md`.
-2. Envio só de documentação: usar `[skip ci]` na mensagem do commit para não gerar build à toa.
+1. Receber a opinião do Rafael e ajustar. Onde mexer:
+   - vira pouco ou demais: `assistencias.gd` (angulo_direcao) e taxas em `entrada_jogador.gd`;
+   - escorrega: aderência, barra e queda_apos_pico no arquivo do carro;
+   - câmera: `camera_carro.gd`.
+2. Repetir até ele gostar de dirigir por 10 minutos. Só então propor a Fase 2.
+3. Envio só de documentação: `[skip ci]` na mensagem do commit.
 
-## Respostas do Rafael
+## Links
 
-- Celular: Galaxy S22, mais forte que o "intermediário" do objetivo. 60 fps nele não garante 60 em um intermediário.
-- GitHub: conta `rafaelpozzer` (não `rafapozzer`), repositório público `jogo-corrida`. O gh usa `GH_CONFIG_DIR=C:/Jogos/ferramentas/gh/config`.
-- Primeiro carro: iniciante, o pior do jogo em desempenho, mas com estilo.
+- Web: https://rafaelpozzer.github.io/jogo-corrida/
+- APK: https://github.com/rafaelpozzer/jogo-corrida/releases/download/teste/corrida.apk
 
-## Computador
+## Rafael e computador
 
-- Windows 11, i5-1335U, 16 GB, vídeo integrado. Serve para Godot e Blender, não para a Unreal.
-- Ferramentas em `C:\Jogos\ferramentas`: godot 4.8 (modo portátil), gh, jdk 17, android-sdk.
+- Celular Galaxy S22, mais forte que o "intermediário" do objetivo.
+- GitHub `rafaelpozzer` (não `rafapozzer`), repositório público `jogo-corrida`. O gh usa `GH_CONFIG_DIR=C:/Jogos/ferramentas/gh/config`.
+- Windows 11, i5-1335U, 16 GB, vídeo integrado. Ferramentas em `C:\Jogos\ferramentas`: godot 4.8 (portátil), gh, jdk 17, android-sdk.
 - Blender 5.1.2 em `C:\Program Files\Blender Foundation\Blender 5.1`. Scripts `.ps1` são bloqueados: usar bash.
 
-## Bugs e riscos abertos
+## Riscos abertos
 
 - O painel do navegador oculto limita a página a 1 fps: não medir desempenho por ele.
 - A cópia antiga no OneDrive está desatualizada; o Rafael pode apagá-la.

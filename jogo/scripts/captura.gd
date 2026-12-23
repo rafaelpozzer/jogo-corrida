@@ -1,39 +1,55 @@
 extends Node
-## Verificação visual. Uso: godot --path jogo -- --captura=PASTA
-## Passa por cada Marker3D do grupo "camera_captura", salva um PNG e mede o desempenho.
+## Verificação visual. Uso: tools/capturar.sh
+## O piloto automático dirige; cada foto mede o desempenho e salva um PNG.
 
-const QUADROS_AQUECIMENTO := 60
-const SEGUNDOS_MEDICAO := 2.0
+## Nome, segundos de direção antes da foto, posição e alvo em relação ao carro (vazio = câmera do jogo).
+const FOTOS := [
+	["perseguicao", 4.0, null, null],
+	["frente", 2.5, Vector3(-2.7, 1.1, -4.0), Vector3(0, 0.6, 0)],
+	["traseira", 0.2, Vector3(2.9, 1.3, 4.6), Vector3(0, 0.6, 0.4)],
+	["curva", 9.0, null, null],
+	["capo", 3.0, null, null],
+	["menu", 0.5, null, null],
+]
+
+var ativa := false
 
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	for argumento in OS.get_cmdline_user_args():
 		if argumento.begins_with("--captura="):
+			ativa = true
 			_executar.call_deferred(argumento.trim_prefix("--captura="))
 
 
 func _executar(pasta: String) -> void:
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	var metodo := RenderingServer.get_current_rendering_method()
-	var camera := Camera3D.new()
-	camera.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
-	add_child(camera)
+	var do_jogo: CameraCarro = get_viewport().get_camera_3d()
+	do_jogo.modo = CameraCarro.Modo.PERTO
+	var livre := Camera3D.new()
+	livre.fov = 42.0
+	livre.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	do_jogo.carro.add_child(livre)
+	# Aquecimento: a primeira execução compila os shaders e distorceria a medida.
+	await _medir(2.0)
 	var medidas := {}
 	var erros := 0
-	for marcador: Marker3D in get_tree().get_nodes_in_group("camera_captura"):
-		camera.global_transform = marcador.global_transform
-		camera.make_current()
-		for i in QUADROS_AQUECIMENTO:
-			await get_tree().process_frame
-		medidas[marcador.name] = await _medir()
+	for foto: Array in FOTOS:
+		if foto[2] == null:
+			do_jogo.make_current()
+		else:
+			livre.look_at_from_position(do_jogo.carro.to_global(foto[2]), do_jogo.carro.to_global(foto[3]))
+			livre.make_current()
+		if foto[0] == "capo":
+			do_jogo.modo = CameraCarro.Modo.CAPO
+		if foto[0] == "menu":
+			get_tree().current_scene.call("_pausar")
+		medidas[foto[0]] = await _medir(foto[1])
 		await RenderingServer.frame_post_draw
-		var arquivo := pasta.path_join("%s_%s.png" % [marcador.name, metodo])
-		if get_viewport().get_texture().get_image().save_png(arquivo) != OK:
-			push_error("Falha ao salvar " + arquivo)
+		if get_viewport().get_texture().get_image().save_png(pasta.path_join("%s_%s.png" % [foto[0], metodo])) != OK:
 			erros += 1
-	if medidas.is_empty():
-		push_error("Nenhuma camera no grupo camera_captura")
-		erros += 1
 	var saida := FileAccess.open(pasta.path_join("medidas_%s.json" % metodo), FileAccess.WRITE)
 	if saida == null:
 		erros += 1
@@ -41,21 +57,22 @@ func _executar(pasta: String) -> void:
 		saida.store_string(JSON.stringify({
 			"video": RenderingServer.get_video_adapter_name(),
 			"resolucao": str(get_viewport().get_visible_rect().size),
-			"cameras": medidas,
+			"fotos": medidas,
 		}, "\t"))
 		saida.close()
 	print("CAPTURA ", metodo, " ", JSON.stringify(medidas))
 	get_tree().quit(1 if erros > 0 else 0)
 
 
-func _medir() -> Dictionary:
+func _medir(segundos: float) -> Dictionary:
 	var inicio := Time.get_ticks_usec()
 	var quadros := 0
-	while Time.get_ticks_usec() - inicio < SEGUNDOS_MEDICAO * 1e6:
+	while Time.get_ticks_usec() - inicio < segundos * 1e6:
 		await get_tree().process_frame
 		quadros += 1
 	return {
 		"fps_sem_vsync": roundi(quadros * 1e6 / (Time.get_ticks_usec() - inicio)),
+		"fisica_ms": snappedf(Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS) * 1000.0, 0.01),
 		"draw_calls": RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME),
 		"triangulos": RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME),
 	}

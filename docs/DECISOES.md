@@ -17,3 +17,6 @@ Só acrescentar.
 | 2026-12-23 | Rafael aceitou a licença do Android SDK | Necessária para gerar o APK | Só web |
 | 2026-12-23 | Mesma chave de teste no PC e no GitHub (segredo) | O Android recusa atualizar APK com assinatura diferente | Chave nova a cada build |
 | 2026-12-23 | Scripts de `tools/` em bash | `.ps1` é bloqueado neste PC; bash roda também no GitHub | PowerShell |
+| 2026-12-23 | Rotação da roda por passo implícito, com 3 subpassos | A rigidez do pneu torna a integração direta instável em baixa velocidade | Subir a física acima de 120 Hz |
+| 2026-12-23 | Pista gerada antes e salva em arquivo | Gerar ao abrir atrasaria o início no celular | Gerar em tempo de execução |
+| 2026-12-23 | Primeiro carro: hatch de tração dianteira, 75 cv, 900 kg | Aprovado pelo Rafael; perdoa erros de iniciante | Tração traseira |

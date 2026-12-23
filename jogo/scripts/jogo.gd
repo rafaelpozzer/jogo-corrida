@@ -1,0 +1,143 @@
+extends Node3D
+## Liga as peças do treino livre: carro, pista, entrada, câmera, painel e menu.
+
+@export var carro: Carro
+@export var pista: Pista
+@export var camera: CameraCarro
+
+var _entrada := EntradaJogador.new()
+var _toque := ControlesToque.new()
+var _painel := Painel.new()
+var _menu := Menu.new()
+var _relogio := Cronometro.new()
+var _botoes := HBoxContainer.new()
+var _capotado := 0.0
+
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_PAUSABLE
+	for no: Node in [_entrada, _relogio]:
+		add_child(no)
+	var som := SomCarro.new()
+	add_child(som)
+	som.iniciar(carro)
+	var vibracao := Vibracao.new()
+	add_child(vibracao)
+	vibracao.iniciar(carro)
+	var tela := CanvasLayer.new()
+	add_child(tela)
+	for no: Node in [_painel, _toque, _botoes, _menu]:
+		tela.add_child(no)
+	_criar_botoes()
+	_entrada.carro = carro
+	_entrada.toque = _toque
+	_toque.visible = DisplayServer.is_touchscreen_available()
+	_painel.carro = carro
+	_painel.relogio = _relogio
+	_relogio.iniciar(carro, pista.dados, Config.recorde)
+	_relogio.volta_fechada.connect(_ao_fechar_volta)
+	camera.modo = Config.camera as CameraCarro.Modo
+	Config.mudou.connect(func() -> void: Config.aplicar(carro))
+	Config.aplicar(carro)
+	_menu.dirigir.connect(_continuar)
+	_voltar_a_largada()
+	if Captura.ativa:
+		_preparar_captura()
+	else:
+		get_tree().paused = true
+
+
+func _preparar_captura() -> void:
+	_menu.hide()
+	_toque.show()
+	_entrada.ativa = false
+	add_child(PilotoAutomatico.new(carro, pista.dados))
+
+
+func _continuar() -> void:
+	_menu.hide()
+	_toque.soltar_tudo()
+	get_tree().paused = false
+
+
+func _pausar() -> void:
+	if get_tree().paused:
+		return
+	_toque.soltar_tudo()
+	_menu.abrir_pausa()
+	get_tree().paused = true
+
+
+func _notification(o_que: int) -> void:
+	# No Android, o botão voltar e a troca de aplicativo pausam o jogo.
+	if o_que == NOTIFICATION_APPLICATION_PAUSED or o_que == NOTIFICATION_WM_GO_BACK_REQUEST:
+		_pausar()
+
+
+func _unhandled_key_input(evento: InputEvent) -> void:
+	if not evento.is_pressed() or evento.is_echo():
+		return
+	match (evento as InputEventKey).physical_keycode:
+		KEY_ESCAPE:
+			_pausar()
+		KEY_R:
+			_voltar_a_pista()
+		KEY_C:
+			_trocar_camera()
+
+
+func _physics_process(dt: float) -> void:
+	_capotado = _capotado + dt if carro.global_basis.y.y < 0.3 else 0.0
+	if _capotado > 2.0 or carro.global_position.y < -30.0:
+		_voltar_a_pista()
+
+
+func _voltar_a_largada() -> void:
+	carro.reposicionar(pista.largada())
+	_depois_de_mover()
+
+
+func _voltar_a_pista() -> void:
+	_capotado = 0.0
+	carro.reposicionar(pista.dados.posicao_em(pista.dados.mais_proximo(carro.global_position), 0.0, 0.1))
+	_depois_de_mover()
+
+
+func _depois_de_mover() -> void:
+	carro.entrada.limpar()
+	_relogio.reiniciar()
+	camera.recolocar()
+
+
+func _trocar_camera() -> void:
+	camera.modo = ((camera.modo + 1) % 3) as CameraCarro.Modo
+	Config.camera = camera.modo
+	Config.salvar()
+	camera.recolocar()
+
+
+func _ao_fechar_volta(tempo: float, valida: bool, recorde: bool) -> void:
+	var texto := Cronometro.formatar(tempo)
+	if recorde:
+		_painel.avisar("Novo recorde!  " + texto)
+		Config.recorde = tempo
+		Config.salvar()
+	else:
+		_painel.avisar(texto if valida else texto + "  (não conta)")
+
+
+func _criar_botoes() -> void:
+	_botoes.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
+	_botoes.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_botoes.position.y = 18
+	_botoes.add_theme_constant_override("separation", 12)
+	for item: Array in [["Pausa", _pausar], ["Câmera", _trocar_camera], ["Voltar à pista", _voltar_a_pista],
+			["Largada", _voltar_a_largada]]:
+		var b := Button.new()
+		b.text = item[0]
+		b.focus_mode = Control.FOCUS_NONE
+		b.custom_minimum_size = Vector2(120, 58)
+		b.add_theme_font_size_override("font_size", 19)
+		b.modulate.a = 0.72
+		b.pressed.connect(item[1])
+		_botoes.add_child(b)

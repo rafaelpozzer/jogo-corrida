@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="DadosCarro" format=3]
+
+[ext_resource type="Script" path="res://scripts/carro/dados_carro.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+nome = "Hatch iniciante"
+massa = 900.0
+peso_dianteiro = 0.6
+curva_torque = PackedVector2Array(800, 70, 1500, 92, 2500, 107, 3200, 111, 4200, 107, 5200, 98, 6000, 88, 6500, 76, 7000, 50)
+marchas = PackedFloat32Array(3.55, 2.05, 1.42, 1.1, 0.91)

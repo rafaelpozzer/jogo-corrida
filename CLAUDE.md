@@ -79,5 +79,7 @@ Se algo não der para fazer com qualidade, diga cedo e proponha a melhor alterna
 
 - `bash tools/capturar.sh`: capturas e medidas nos dois renderizadores (cerca de 40 s).
 - `bash tools/exportar.sh [web|android]`: gera `build/web` e `build/corrida.apk` (cerca de 30 s cada).
+- `bash tools/testar.sh`: física, pista e jogo com toques simulados (cerca de 20 s). Rodar após mexer em física ou entrada.
+- `bash tools/gerar_pista.sh`: regera a pista a partir de `jogo/ferramentas/gerar_pista.gd`.
 - `node tools/servir.mjs`: abre a versão web em http://localhost:8060.
 - Godot: `C:\Jogos\ferramentas\godot\Godot_v4.8-stable_win64_console.exe`; outro caminho pela variável `GODOT`.

@@ -61,6 +61,9 @@ jobs:
             echo "GODOT_ANDROID_KEYSTORE_DEBUG_USER=androiddebugkey"
             echo "GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD=android"
           } >> "$GITHUB_ENV"
+      - name: Testar a física e o jogo
+        if: matrix.alvo == 'web'
+        run: GODOT="$HOME/godot/godot" bash tools/testar.sh
       - name: Exportar
         run: GODOT="$HOME/godot/godot" bash tools/exportar.sh ${{ matrix.alvo }}
       - if: matrix.alvo == 'web'

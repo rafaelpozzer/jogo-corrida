@@ -19,17 +19,17 @@ Ao fim de cada fase: build, link, até 10 linhas do que testar e parar até o Ra
 
 ## Fase 1. Direção — passa se: gostoso dirigir por 10 minutos
 
-Plano proposto; aguarda o ok do Rafael.
+Aprovado em 2026-12-23. Itens 1 a 9 construídos; falta o Rafael dirigir.
 
-- [ ] 1. Dados do carro iniciante em `Resource`: massa, motor, câmbio, pneus, suspensão, freios
-- [ ] 2. Física: quatro rodas por raycast, suspensão, pneus, motor, câmbio, diferencial, arrasto
-- [ ] 3. Testes automáticos: 0–100, 100–0, velocidade máxima, aceleração lateral
-- [ ] 4. Pista cinza por script: retas, curvas rápidas e lentas, desnível, zebra, grama
-- [ ] 5. Carro provisório (blocos) com rodas que giram, esterçam e acompanham a suspensão
-- [ ] 6. Câmera de perseguição com campo de visão que abre com a velocidade
-- [ ] 7. Toque: botões, volante virtual e inclinação, com sensibilidade ajustável; teclado no PC
-- [ ] 8. ABS, controle de tração, estabilidade e câmbio automático, ligáveis no menu
-- [ ] 9. Painel: velocidade, marcha, RPM, tempo de volta, botão de reiniciar; som simples de motor
+- [x] 1. Dados do carro iniciante em `Resource`: massa, motor, câmbio, pneus, suspensão, freios
+- [x] 2. Física: quatro rodas por raycast, suspensão, pneus, motor, câmbio, diferencial, arrasto
+- [x] 3. Testes automáticos: 0–100, 100–0, velocidade máxima, aceleração lateral
+- [x] 4. Pista cinza por script: retas, curvas rápidas e lentas, desnível, zebra, grama
+- [x] 5. Carro provisório (blocos) com rodas que giram, esterçam e acompanham a suspensão
+- [x] 6. Câmera de perseguição com campo de visão que abre com a velocidade
+- [x] 7. Toque: botões, volante virtual e inclinação, com sensibilidade ajustável; teclado no PC
+- [x] 8. ABS, controle de tração, estabilidade e câmbio automático, ligáveis no menu
+- [x] 9. Painel: velocidade, marcha, RPM, tempo de volta, botão de reiniciar; som simples de motor
 - [ ] 10. Build, teste do Rafael e rodadas de ajuste até ficar gostoso
 
 ## Fase 2. Fatia bonita — passa se: a captura convence e roda a 60 fps no APK
