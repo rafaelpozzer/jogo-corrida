@@ -23,6 +23,8 @@ const FOTOS := [
 	["pelotao", 5.0, null, null],
 	["adversarios", 0.3, Vector3(4.6, 1.8, -1.5), Vector3(-1.5, 0.4, -9.0)],
 	["pelotao_curva", 6.0, null, null],
+	["batida", 0.35, Vector3(4.4, 1.7, 3.4), Vector3(0, 0.5, -1.6)],
+	["batida_camera", 0.08, null, null],
 	["inicio", 0.5, null, null],
 	["menu", 0.5, null, null],
 	["configuracoes", 0.5, null, null],
@@ -73,6 +75,9 @@ func _executar(pasta: String) -> void:
 			livre.make_current()
 		if foto[0] == "freio":
 			await _esperar_freada(do_jogo.carro)
+		if foto[0].begins_with("batida"):
+			get_tree().current_scene.call("trocar_modo", true)
+			await _esperar_batida(do_jogo.carro)
 		if foto[0] == "capo":
 			do_jogo.modo = CameraCarro.Modo.CAPO
 		if foto[0] == "fantasma":
@@ -115,6 +120,15 @@ func _esperar_freada(carro: Carro) -> void:
 	var limite := Time.get_ticks_msec() + 15000
 	while carro.entrada.freio < 0.3 and Time.get_ticks_msec() < limite:
 		await get_tree().process_frame
+
+
+## Solta o carro a 90 km/h na traseira do que está logo à frente no grid.
+func _esperar_batida(carro: Carro) -> void:
+	await get_tree().physics_frame
+	var da_frente: Carro = (get_tree().current_scene.get("_adversarios") as Adversarios).carros[-1]
+	carro.reposicionar(da_frente.global_transform.translated_local(Vector3(0.5, 0, 8)))
+	carro.linear_velocity = -carro.global_basis.z * 25.0
+	await carro.batida
 
 
 func _medir(segundos: float) -> Dictionary:

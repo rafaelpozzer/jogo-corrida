@@ -47,10 +47,10 @@ Início aprovado e resultado aprovado pelo Rafael em 2026-12-23 (sem informar o 
 
 ## Fase 3. Corrida — passa se: corrida completa e disputada, sem travar
 
-Autorizada em 2026-12-23. A tarefa 1 está pronta no código (0.2.0); falta o fps no S22.
+Autorizada em 2026-12-23. S22 na 0.2.0 com 8 carros: 60 fps ou mais (Rafael).
 
-- [ ] 1. Oito carros na pista ao mesmo tempo, em cores diferentes, medindo fps no S22 antes de seguir
-- [ ] 2. Batida entre carros estável, sem carro voando nem grudando
+- [x] 1. Oito carros na pista ao mesmo tempo, em cores diferentes, medindo fps no S22 antes de seguir
+- [x] 2. Batida entre carros estável, sem carro voando nem grudando
 - [ ] 3. Pilotos do computador: traçado, frenagem, ultrapassagem, defesa e erros, com níveis de dificuldade
 - [ ] 4. Grid, contagem de largada, voltas, posição ao vivo e tela de resultado
 - [ ] 5. Rebobinar alguns segundos depois de um erro

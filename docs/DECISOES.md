@@ -35,3 +35,4 @@ Só acrescentar.
 | 2026-12-23 | Adversário usa malha leve além de 34 m e sombra simplificada (4249 triângulos) | Cerca de 40 draw calls e 107 mil triângulos a mais com 7 carros; sombra mais simples que isso se desmancha | Carro completo sempre |
 | 2026-12-23 | Adversários têm a mesma física do jogador; os pilotos decidem 30 vezes por segundo | Corrida justa e batidas coerentes; custo de 1 a 2 ms por passo neste PC | Carros sobre trilhos |
 | 2026-12-23 | Corrida e contrarrelógio são botões separados; volta de corrida não vale recorde nem fantasma | Outros carros atrapalham a volta e o tempo não seria comparável | Um modo só |
+| 2026-12-23 | Forma de colisão do carro segue o contorno do modelo (cantos arredondados) em vez de uma caixa | Os para-choques encostam onde a imagem mostra e as quinas deslizam em vez de enganchar | Caixa simples |

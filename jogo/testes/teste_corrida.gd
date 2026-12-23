@@ -2,6 +2,11 @@ extends Node
 ## Oito carros correm sozinhos: ninguém voa, some ou fica preso, e trocar de modo limpa a pista.
 
 const SEGUNDOS := 85
+## Do centro da pista ao guard-rail: quem apanha pode chegar até ele, nunca passar.
+const PAREDE := 15.0
+
+## O carro do jogador não freia por causa de ninguém e bate em quem estiver na frente.
+@export var agressivo := false
 
 var _falhas := 0
 
@@ -12,8 +17,8 @@ func _ready() -> void:
 
 
 func _executar() -> void:
-	print("== corrida com oito carros")
-	Config.caminho = "user://teste_corrida.cfg"
+	print("== corrida com oito carros", " e um batendo em todos" if agressivo else "")
+	Config.caminho = "user://teste_corrida%d.cfg" % int(agressivo)
 	Config.restaurar_padrao()
 	Config.recorde = 99.0
 	var jogo: Node = load("res://cenas/principal.tscn").instantiate()
@@ -24,7 +29,10 @@ func _executar() -> void:
 	jogo._menu.correr.emit()
 	_checar(rivais.carros.size() == 7 and not get_tree().paused, "corrida tem 7 adversários")
 	var piloto := PilotoAutomatico.new(jogo.carro, jogo.pista.dados)
-	piloto.outros = rivais.carros
+	if agressivo:
+		piloto.confianca = 0.95
+	else:
+		piloto.outros = rivais.carros
 	jogo.add_child(piloto)
 
 	var todos: Array[Carro] = rivais.carros.duplicate()
@@ -65,7 +73,7 @@ func _executar() -> void:
 	print("  batidas entre carros: %d, recolocados: %d, %.2f ms por passo" % [batidas, recolocados, gasto])
 	_checar(andado.min() > dados.total() * 0.9, "todos completam quase uma volta em %d s" % SEGUNDOS)
 	_checar(mais_alto < 1.2, "ninguém voa (máximo %.2f m)" % mais_alto)
-	_checar(mais_longe < dados.largura, "ninguém sai da área da pista (máximo %.1f m)" % mais_longe)
+	_checar(mais_longe < (PAREDE if agressivo else dados.largura), "ninguém sai da área da pista (máximo %.1f m)" % mais_longe)
 	_checar(recolocados == 0, "ninguém fica preso")
 	_checar(Config.recorde == 99.0 and jogo._fantasma.melhor == null, "volta de corrida não vira recorde nem fantasma")
 	jogo._menu.contrarrelogio.emit()

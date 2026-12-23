@@ -9,8 +9,8 @@
 friction = 0.15
 bounce = 0.1
 
-[sub_resource type="BoxShape3D" id="caixa"]
-size = Vector3(1.6, 0.75, 3.75)
+[sub_resource type="ConvexPolygonShape3D" id="casco"]
+points = PackedVector3Array(-0.38, 0.33, -1.74, 0.38, 0.33, -1.74, -0.66, 0.33, -1.6, 0.66, 0.33, -1.6, -0.81, 0.33, -1.25, 0.81, 0.33, -1.25, -0.81, 0.33, 1.6, 0.81, 0.33, 1.6, -0.7, 0.33, 1.98, 0.7, 0.33, 1.98, -0.5, 0.33, 2.08, 0.5, 0.33, 2.08, -0.38, 0.92, -1.74, 0.38, 0.92, -1.74, -0.66, 0.92, -1.6, 0.66, 0.92, -1.6, -0.81, 0.92, -1.25, 0.81, 0.92, -1.25, -0.81, 0.92, 1.6, 0.81, 0.92, 1.6, -0.7, 0.92, 1.98, 0.7, 0.92, 1.98, -0.5, 0.92, 2.08, 0.5, 0.92, 2.08, -0.55, 1.4, 0, 0.55, 1.4, 0, -0.55, 1.4, 1.55, 0.55, 1.4, 1.55)
 
 [node name="Carro" type="RigidBody3D"]
 collision_layer = 4
@@ -20,8 +20,7 @@ script = ExtResource("1")
 dados = ExtResource("2")
 
 [node name="Forma" type="CollisionShape3D" parent="."]
-position = Vector3(0, 0.72, 0.15)
-shape = SubResource("caixa")
+shape = SubResource("casco")
 
 [node name="Visual" type="Node3D" parent="." node_paths=PackedStringArray("carro")]
 script = ExtResource("3")

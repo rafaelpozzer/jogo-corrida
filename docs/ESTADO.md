@@ -2,8 +2,8 @@
 
 Atualizado em 2026-12-23. Máximo de 80 linhas; reescrever, não acumular.
 
-**Fase atual:** Fase 3 (Corrida), autorizada em 2026-12-23. Tarefa 1 pronta no código, esperando o fps no S22.
-Versão 0.2.0: botão "Corrida com 7 adversários" no menu, além do contrarrelógio.
+**Fase atual:** Fase 3 (Corrida), autorizada em 2026-12-23. Tarefas 1 e 2 prontas; a próxima é a 3 (pilotos).
+Versão 0.2.1: botão "Corrida com 7 adversários" no menu, além do contrarrelógio.
 Pasta oficial: `C:\Jogos\corrida`.
 
 ## O que funciona
@@ -23,6 +23,8 @@ Pasta oficial: `C:\Jogos\corrida`.
   `piloto_automatico.gd` tem faixa, `outros` (freia atrás de quem está à frente) e `a_cada`. Ainda não ultrapassa, não há
   contagem, posição nem chegada (tarefas 3 e 4). `visual_adversario.gd` troca para malha leve além de 34 m.
   `testes/medir_fisica.tscn` mede o custo da física (fora do `testar.sh`).
+- Batidas: `carro.gd` emite `batida(tranco)`; som, vibração e câmera reagem. Colisão com o contorno do modelo em `carro.tscn`.
+  Testes: `teste_batida` (11 batidas de propósito) e `teste_corrida_agressiva` (jogador bate em quem estiver na frente).
 - Controles: botões, volante, inclinação, teclado e controle Bluetooth. Menu, painel, som e vibração.
 - Carro: `arte/carros/milano95/original.glb` → `bash tools/preparar_carro.sh` → `jogo/carros/milano95/`. Cores nos `.tres`.
   `visual_carro.gd` aplica o `.tres` com o nome do material, gira rodas e volante e acende o freio.
@@ -31,19 +33,19 @@ Pasta oficial: `C:\Jogos\corrida`.
 
 ## O que o Rafael disse (2026-12-23)
 
-- Dirigiu no S22 com mais de 60 fps. Som do motor aceitável.
+- Dirigiu no S22 com mais de 60 fps; com 8 carros (0.2.0), 60 ou mais. Som do motor aceitável.
 - Gostou muito mais do volante e da inclinação do que dos botões.
 
 ## Ainda não verificado
 
-- Fps no S22 com 8 carros (e o da 0.1.5, nunca informado). Fps da corrida no navegador do celular (deve ser baixo: 31 no PC).
+- Câmera e vibração da batida na mão do Rafael. Fps da corrida no navegador do celular (deve ser baixo: 31 no PC).
 - Som novo: medido (sem estouro nem estalo), mas ninguém ouviu ainda.
 - Vibração e controle Bluetooth. Inclinação no navegador pode não funcionar.
 
 ## Próximo passo
 
-1. Rafael informa o fps no S22 na corrida (largada e reta das arquibancadas). Abaixo de 60: reduzir `SUBPASSOS` da roda nos
-   adversários, depois a troca de malha para mais perto. Se estiver bom: tarefa 2 (batidas entre carros).
+1. Tarefa 3: pilotos com traçado, ultrapassagem, defesa, erros e níveis. Se o fps cair no S22: reduzir `SUBPASSOS` da roda
+   nos adversários, depois a troca de malha para mais perto.
 2. Defeitos visuais que sobraram: interior escuro e com textura borrada (limite do modelo); na web o carro quase não
    reflete a pista e as árvores são mais claras que no Android.
 3. Ajuste de direção: `assistencias.gd`, `entrada_jogador.gd`, arquivo do carro e `camera_carro.gd`.

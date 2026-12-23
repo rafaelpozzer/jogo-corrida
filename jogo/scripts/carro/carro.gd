@@ -3,6 +3,11 @@ extends RigidBody3D
 ## Junta rodas, transmissão e assistências. Só simulação: visual, som e câmera leem daqui.
 
 signal marcha_trocada
+## Pancada em carro ou parede. `tranco` é a mudança de velocidade em um passo (m/s, no mundo).
+signal batida(tranco: Vector3)
+
+## Mudança de velocidade em um passo que só uma pancada produz: pneu e freio ficam 5 vezes abaixo.
+const TRANCO_MINIMO := 0.45
 
 @export var dados: DadosCarro
 
@@ -62,8 +67,11 @@ func _physics_process(dt: float) -> void:
 	var base := corpo.basis
 	velocidade_local = linear_velocity * base
 	velocidade = -velocidade_local.z
-	aceleracao_local = ((linear_velocity - _velocidade_anterior) / dt) * base
+	var tranco := linear_velocity - _velocidade_anterior
+	aceleracao_local = (tranco / dt) * base
 	_velocidade_anterior = linear_velocity
+	if tranco.length() > TRANCO_MINIMO:
+		batida.emit(tranco)
 	assistencias.abs_atuando = false
 	assistencias.tracao_atuando = false
 	assistencias.estabilidade_atuando = false

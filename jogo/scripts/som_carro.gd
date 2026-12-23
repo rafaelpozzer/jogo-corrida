@@ -6,8 +6,6 @@ extends Node
 
 ## As mesmas de ferramentas/gerar_sons.gd.
 const GIROS: Array[float] = [900.0, 1400.0, 2100.0, 3000.0, 4100.0, 5300.0, 6600.0]
-## Aceleração (m/s²) que só uma pancada produz.
-const PANCADA := 55.0
 
 var carro: Carro
 
@@ -39,6 +37,7 @@ func iniciar(c: Carro) -> void:
 	_zebra = _tocador("zebra")
 	_troca = _tocador("troca", false)
 	_batida = _tocador("batida", false)
+	carro.batida.connect(func(tranco: Vector3) -> void: _pancada = maxf(_pancada, tranco.length()))
 	carro.marcha_trocada.connect(func() -> void:
 		_volume(_troca, 0.5)
 		_troca.play())
@@ -54,12 +53,6 @@ func _tocador(nome: String, continuo := true) -> AudioStreamPlayer:
 	return p
 
 
-func _physics_process(_dt: float) -> void:
-	# Lida a cada passo da física: a pancada dura menos que um quadro.
-	if carro:
-		_pancada = maxf(_pancada, carro.aceleracao_local.length())
-
-
 func _process(dt: float) -> void:
 	if carro == null:
 		return
@@ -67,9 +60,9 @@ func _process(dt: float) -> void:
 	_motor(dt)
 	_rolagem(dt)
 	_espera_batida -= dt
-	if _pancada > PANCADA and _espera_batida <= 0.0:
+	if _pancada > 0.0 and _espera_batida <= 0.0:
 		_espera_batida = 0.25
-		_volume(_batida, clampf(_pancada / 400.0, 0.2, 1.0))
+		_volume(_batida, clampf(sqrt(_pancada / 8.0), 0.2, 1.0))
 		_batida.pitch_scale = randf_range(0.88, 1.12)
 		_batida.play()
 	_pancada = 0.0
