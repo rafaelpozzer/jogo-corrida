@@ -3,7 +3,7 @@
 Atualizado em 2026-12-23. Máximo de 80 linhas; reescrever, não acumular.
 
 **Fase atual:** 2 (Fatia bonita), aprovada em 2026-12-23. Fases 0 e 1 concluídas.
-Versão 0.1.2: o Milano 95 substitui o carro de blocos; tela de créditos no menu.
+Versão 0.1.3: pista com asfalto e grama de fotos reais, floresta, arquibancadas, pórtico e placas.
 Pasta oficial: `C:\Jogos\corrida`.
 
 ## O que funciona
@@ -11,10 +11,13 @@ Pasta oficial: `C:\Jogos\corrida`.
 - Hatch iniciante: 0–100 em 12,0 s, 100–0 em 43 m, 168 km/h, 0,86 g. Dados em `jogo/dados/carros/`.
 - Física em `jogo/scripts/carro/`: `roda.gd` (suspensão e pneu), `transmissao.gd`, `assistencias.gd`, `carro.gd`.
 - Pista cinza de 1,66 km com zebra, grama, guard-rail e volta cronometrada. Piloto automático: 1:17.
+- Cenário: `construtor_cenario.gd` (chamado por `gerar_pista.gd`) faz guard-rail, arquibancadas, pórtico e placas; `pista.gd`
+  monta tudo, espalha 1700 árvores e o público. Só visual: as colisões não mudaram.
 - Controles: botões, volante, inclinação, teclado e controle Bluetooth. Menu, painel, som e vibração.
 - Carro: `arte/carros/milano95/original.glb` → `bash tools/preparar_carro.sh` → `jogo/carros/milano95/`. Cores nos `.tres`.
   `visual_carro.gd` aplica o `.tres` com o nome do material, gira rodas e volante e acende o freio.
-- Capturas em `docs/capturas/`: cerca de 100 a 200 fps neste PC, até 112 draw calls e 257 mil triângulos.
+- Capturas em `docs/capturas/`: 77 a 148 fps neste PC no modo Android e 58 a 168 no web (oscila entre
+  rodadas), até 119 draw calls e 245 mil triângulos. Download web comprimido: ver `index.pck`, cerca de 20 MB.
 
 ## O que o Rafael disse (2026-12-23)
 
@@ -23,14 +26,14 @@ Pasta oficial: `C:\Jogos\corrida`.
 
 ## Ainda não verificado
 
-- Fps da 0.1.2 no S22 com o carro novo.
+- Fps da 0.1.3 no S22 com o carro e a pista novos.
 - Vibração e controle Bluetooth. Inclinação no navegador pode não funcionar.
 
 ## Próximo passo
 
-1. Item 5 do `ROADMAP.md`: pista (asfalto, zebras, vegetação, arquibancadas, placas). Depois luz, som, HUD e fantasma.
+1. Item 6 do `ROADMAP.md`: luz de fim de tarde, céu, correção de cor e reflexos. Depois som, HUD e fantasma.
 2. Defeitos visuais a resolver com a luz: sombra azulada demais, que esverdeia o amarelo na web; interior escuro;
-   guard-rail estourado no sol; capô preto quase sem reflexo.
+   web muito mais contrastada que o Android; capô preto quase sem reflexo.
 3. Ajuste de direção: `assistencias.gd`, `entrada_jogador.gd`, arquivo do carro e `camera_carro.gd`.
 4. Envio só de documentação: `[skip ci]` na mensagem do commit.
 

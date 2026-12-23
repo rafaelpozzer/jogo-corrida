@@ -40,7 +40,7 @@ Aprovada em 2026-12-23. Um carro e uma pista; mais carros vêm nas fases 3, 4, 5
 - [x] 2. Escolher o modelo do hatch: Milano 95
 - [x] 3. Preparar o carro no Blender: marcas, rodas, vidros, luzes, LODs
 - [ ] 4. Pintura, vidros, faróis e reflexos (feito o básico; faltam reflexos do ambiente, junto com a luz do item 6)
-- [ ] 5. Pista: asfalto, zebras, vegetação, arquibancadas, placas
+- [x] 5. Pista: asfalto, zebras, vegetação, arquibancadas, placas
 - [ ] 6. Luz de fim de tarde, céu e correção de cor
 - [ ] 7. Som do motor melhor, HUD definitivo e contrarrelógio com fantasma
 - [ ] 8. Build e teste no S22 a 60 fps

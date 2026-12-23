@@ -10,6 +10,12 @@ extends Resource
 ## Curvatura com sinal (1/raio): positiva vira para a direita.
 @export var curvatura: PackedFloat32Array
 @export var arvores: Array[Transform3D]
+## Coluna do atlas de cada árvore.
+@export var arvores_tipo: PackedByteArray
+@export var estacas: Array[Transform3D]
+@export var publico: Array[Transform3D]
+## rgb = roupa, a = tom de pele e ritmo.
+@export var publico_cor: PackedColorArray
 @export var postes: Array[Transform3D]
 
 

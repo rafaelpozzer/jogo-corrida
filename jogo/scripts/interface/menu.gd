@@ -18,6 +18,8 @@ const CREDITOS := [
 	["Carro", "Baseado em \"Milano '95 - Low poly model\", de Daniel Zhabotinsky, licença CC BY 4.0. "
 		+ "Modificado: sem placas e emblemas, com nova pintura.\n"
 		+ "sketchfab.com/3d-models/122a22d210234596ad23623588d0d166\ncreativecommons.org/licenses/by/4.0"],
+	["Asfalto, grama e árvores", "Poly Haven, licença CC0: Dimitrios Savva, Charlotte Baglioni, Rob Tuytel e Rico Cilliers. "
+		+ "Modificados. polyhaven.com"],
 	["Motor do jogo", "Godot Engine, licença MIT. godotengine.org/license"],
 ]
 

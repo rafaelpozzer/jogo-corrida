@@ -2,6 +2,8 @@ extends Node
 ## Verificação visual. Uso: tools/capturar.sh
 ## O piloto automático dirige; cada foto mede o desempenho e salva um PNG.
 
+## Com um número no lugar da posição, a câmera fica parada nesse ponto da pista: x = lado, y = altura,
+## z = quantos pontos à frente ela olha.
 ## Nome, segundos de direção antes da foto, posição e alvo em relação ao carro (vazio = câmera do jogo).
 const FOTOS := [
 	["perseguicao", 4.0, null, null],
@@ -13,6 +15,9 @@ const FOTOS := [
 	["freio", 0.3, Vector3(2.2, 1.2, 4.4), Vector3(0, 0.7, 0.4)],
 	["curva", 6.0, null, null],
 	["capo", 3.0, null, null],
+	["portico", 0.6, -22, Vector3(-3.0, 1.6, 22.0)],
+	["zebra", 0.6, 118, Vector3(-3.0, 1.1, 12.0)],
+	["arquibancada", 0.6, -4, Vector3(6.0, 2.2, 8.0)],
 	["menu", 0.5, null, null],
 	["configuracoes", 0.5, null, null],
 	["creditos", 0.5, null, null],
@@ -45,6 +50,12 @@ func _executar(pasta: String) -> void:
 	for foto: Array in FOTOS:
 		if foto[2] == null:
 			do_jogo.make_current()
+		elif foto[2] is int:
+			var dados: DadosPista = get_tree().current_scene.get_node("Pista").dados
+			livre.top_level = true
+			livre.global_position = dados.posicao_em(foto[2], foto[3].x, foto[3].y).origin
+			livre.look_at(dados.posicao_em(foto[2] + int(foto[3].z), 0.0, 1.2).origin)
+			livre.make_current()
 		else:
 			livre.look_at_from_position(do_jogo.carro.to_global(foto[2]), do_jogo.carro.to_global(foto[3]))
 			livre.make_current()

@@ -7,7 +7,10 @@ const PASSO := 2.0
 const LARGURA := 11.0
 const ZEBRA := 1.1
 const CELULA := 5.0
-const DISTANCIA_MURETA := 15.0
+const DISTANCIA_MURETA := ConstrutorCenario.MURETA
+const ARVORES := 1700
+## Altura do quadro de cada árvore do atlas, em metros: três pinheiros e uma folhosa.
+const ALTURAS: Array[float] = [14.0, 12.5, 12.0, 21.0]
 ## x, altura, z. Sentido anti-horário visto de cima.
 const CONTROLE: Array[Vector3] = [
 	# Reta principal e curva 1, média
@@ -27,6 +30,7 @@ const CONTROLE: Array[Vector3] = [
 
 var dados := DadosPista.new()
 var ondas := FastNoiseLite.new()
+var cenario: ConstrutorCenario
 
 
 func _init() -> void:
@@ -38,7 +42,13 @@ func _init() -> void:
 	_salvar("zebra", _zebras())
 	_salvar("acostamento", _acostamento())
 	_salvar("terreno", _terreno())
-	_salvar("mureta", _muretas())
+	cenario = ConstrutorCenario.new(dados)
+	# A colisão é uma parede lisa; o que se vê é o perfil em W.
+	ResourceSaver.save(_muretas().create_trimesh_shape(), PASTA + "mureta_colisao.res", ResourceSaver.FLAG_COMPRESS)
+	_salvar_malha("mureta", cenario.guard_rail())
+	cenario.montar_estruturas()
+	_salvar_malha("estruturas", cenario.solidos())
+	_salvar_malha("letreiros", cenario.letreiros())
 	_decoracao()
 	ResourceSaver.save(dados, PASTA + "dados.tres")
 	_ruido()
@@ -192,25 +202,18 @@ func _terreno() -> ArrayMesh:
 	return _fechar(st)
 
 
-## Guard-rail onde há espaço: some onde bateria em outro trecho da pista.
+## Parede de colisão atrás do guard-rail visível.
 func _muretas() -> ArrayMesh:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var n := dados.total()
 	for lado: float in [-1.0, 1.0]:
-		var livre: Array[bool] = []
-		for i in n:
-			var p := dados.posicao_em(i, lado * DISTANCIA_MURETA).origin
-			var q := dados.pontos[dados.mais_proximo(p)]
-			livre.append(Vector2(p.x - q.x, p.z - q.z).length() > DISTANCIA_MURETA - 0.25)
-		for i in n:
-			if not (livre[i] and livre[(i + 1) % n]):
-				continue
-			var x := lado * DISTANCIA_MURETA
-			var fora := lado * (DISTANCIA_MURETA + 0.35)
-			_quadra(st, i, x, -0.6, x, 0.85, lado)
-			_quadra(st, i, x, 0.85, fora, 0.85, lado)
-			_quadra(st, i, fora, 0.85, fora, -0.6, lado)
+		var x := lado * DISTANCIA_MURETA
+		var fora := lado * (DISTANCIA_MURETA + 0.35)
+		for i in dados.total():
+			if cenario.tem_mureta(i, lado):
+				_quadra(st, i, x, -0.6, x, 0.85, lado)
+				_quadra(st, i, x, 0.85, fora, 0.85, lado)
+				_quadra(st, i, fora, 0.85, fora, -0.6, lado)
 	return _fechar(st)
 
 
@@ -220,30 +223,41 @@ func _fechar(st: SurfaceTool) -> ArrayMesh:
 
 
 func _salvar(nome: String, malha: ArrayMesh) -> void:
-	ResourceSaver.save(malha, PASTA + nome + ".res", ResourceSaver.FLAG_COMPRESS)
+	_salvar_malha(nome, malha)
 	ResourceSaver.save(malha.create_trimesh_shape(), PASTA + nome + "_colisao.res", ResourceSaver.FLAG_COMPRESS)
 
 
-## Posições de árvores e postes: dão referência de velocidade.
+func _salvar_malha(nome: String, malha: ArrayMesh) -> void:
+	ResourceSaver.save(malha, PASTA + nome + ".res", ResourceSaver.FLAG_COMPRESS)
+
+
+## Floresta em grupos e postes de beira de pista: dão referência de velocidade.
 func _decoracao() -> void:
 	var sorte := RandomNumberGenerator.new()
 	sorte.seed = 42
 	var arvores: Array[Transform3D] = []
-	while arvores.size() < 420:
+	var tipos := PackedByteArray()
+	while arvores.size() < ARVORES:
 		var i := sorte.randi() % dados.total()
-		var lado := signf(sorte.randf() - 0.5) * sorte.randf_range(20.0, 75.0)
+		var lado := signf(sorte.randf() - 0.5) * sorte.randf_range(20.0, 105.0)
 		var p := dados.posicao_em(i, lado).origin
 		var q := dados.pontos[dados.mais_proximo(p)]
-		if Vector2(p.x - q.x, p.z - q.z).length() < 19.0:
+		# Clareiras: o ruído decide onde a mata é fechada.
+		var mata := ondas.get_noise_2d(p.x * 1.6 + 300.0, p.z * 1.6) + sorte.randf_range(-0.25, 0.25)
+		if Vector2(p.x - q.x, p.z - q.z).length() < 20.0 or mata < -0.12 or not cenario.lugar_vago(p):
 			continue
-		p.y = _altura_terreno(p) - 0.25
-		var escala := sorte.randf_range(0.8, 1.5)
-		arvores.append(Transform3D(Basis(Vector3.UP, sorte.randf() * TAU).scaled(Vector3.ONE * escala), p))
+		p.y = _altura_terreno(p) - 0.15
+		var folhosa := ondas.get_noise_2d(p.x, p.z * 1.3 - 500.0) + sorte.randf_range(-0.2, 0.2) > 0.12
+		var tipo := 3 if folhosa else sorte.randi() % 3
+		var altura := ALTURAS[tipo] * sorte.randf_range(0.8, 1.3)
+		tipos.append(tipo)
+		arvores.append(Transform3D(Basis(Vector3.UP, sorte.randf() * TAU).scaled(Vector3.ONE * altura), p))
 	var postes: Array[Transform3D] = []
 	for i in range(0, dados.total(), 10):
 		for lado: float in [-1.0, 1.0]:
 			postes.append(dados.posicao_em(i, lado * (LARGURA * 0.5 + 2.6), -0.15))
 	dados.arvores = arvores
+	dados.arvores_tipo = tipos
 	dados.postes = postes
 
 

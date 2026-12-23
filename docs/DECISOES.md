@@ -24,3 +24,5 @@ Só acrescentar.
 | 2026-12-23 | Modelo do hatch: Milano 95, CC-BY 4.0 | Escolha do Rafael; desenho genérico, sem copiar carro real | Yugo Koral 45, Fiat Uno 2001 |
 | 2026-12-23 | Física mantém as medidas antigas; a roda do modelo é escalada para o raio da física | O Rafael gostou da direção e a diferença é de cerca de 1 cm | Ajustar a física ao modelo |
 | 2026-12-23 | GLB original guardado em `arte/`, fora do projeto Godot | O preparo pode ser refeito por script, sem pesar no jogo | Guardar só o resultado |
+| 2026-12-23 | Árvores são duas fotos cruzadas, tiradas no Blender dos modelos do Poly Haven | 1700 árvores com 4 triângulos cada; os modelos originais são pesados demais para o celular | Árvores 3D completas |
+| 2026-12-23 | Só o visual da pista mudou; colisões iguais às anteriores | O Rafael gostou da direção | Colisão seguindo o perfil do guard-rail |

@@ -8,3 +8,6 @@ build/
 .env
 # Documento pessoal, fora do repositório público
 PROMPT_JOGO_CORRIDA_v2.md
+
+# Originais grandes do Poly Haven: node tools/baixar_polyhaven.mjs
+arte/polyhaven/
