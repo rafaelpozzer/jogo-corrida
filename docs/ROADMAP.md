@@ -37,7 +37,7 @@ Aprovado em 2026-12-23. O Rafael dirigiu e achou bom em 2026-12-23.
 Aprovada em 2026-12-23. Um carro e uma pista; mais carros vêm nas fases 3, 4, 5 e 7.
 
 - [x] 1. Volante como padrão; tela de configurações com salvar e restaurar
-- [ ] 2. Escolher o modelo do hatch (3 a 5 opções gratuitas; o Rafael decide)
+- [x] 2. Escolher o modelo do hatch: Milano 95
 - [ ] 3. Preparar o carro no Blender: marcas, rodas, vidros, luzes, LODs
 - [ ] 4. Pintura metálica, vidros, faróis e reflexos
 - [ ] 5. Pista: asfalto, zebras, vegetação, arquibancadas, placas
