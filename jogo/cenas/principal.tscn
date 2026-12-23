@@ -5,46 +5,16 @@
 [ext_resource type="PackedScene" path="res://cenas/carro.tscn" id="3"]
 [ext_resource type="Script" path="res://scripts/camera_carro.gd" id="4"]
 
-[sub_resource type="ProceduralSkyMaterial" id="ceu_mat"]
-sky_top_color = Color(0.16, 0.32, 0.58, 1)
-sky_horizon_color = Color(0.72, 0.74, 0.74, 1)
-ground_bottom_color = Color(0.1, 0.11, 0.09, 1)
-ground_horizon_color = Color(0.6, 0.62, 0.6, 1)
-sun_angle_max = 12.0
+[ext_resource type="PackedScene" path="res://cenas/fim_de_tarde.tscn" id="5"]
 
-[sub_resource type="Sky" id="ceu"]
-sky_material = SubResource("ceu_mat")
-radiance_size = 2
-
-[sub_resource type="Environment" id="amb"]
-background_mode = 2
-sky = SubResource("ceu")
-tonemap_mode = 3
-tonemap_exposure = 0.9
-adjustment_enabled = true
-adjustment_contrast = 1.05
-adjustment_saturation = 1.1
-fog_enabled = true
-fog_light_color = Color(0.66, 0.7, 0.73, 1)
-fog_density = 0.0011
-fog_sky_affect = 0.0
-
-[node name="Principal" type="Node3D" node_paths=PackedStringArray("carro", "pista", "camera")]
+[node name="Principal" type="Node3D" node_paths=PackedStringArray("carro", "pista", "camera", "ambiente")]
 script = ExtResource("1")
 carro = NodePath("Carro")
 pista = NodePath("Pista")
 camera = NodePath("Camera")
+ambiente = NodePath("Ambiente")
 
-[node name="Ambiente" type="WorldEnvironment" parent="."]
-environment = SubResource("amb")
-
-[node name="Sol" type="DirectionalLight3D" parent="."]
-rotation_degrees = Vector3(-38, -130, 0)
-light_color = Color(1, 0.93, 0.82, 1)
-light_energy = 2.0
-shadow_enabled = true
-directional_shadow_mode = 1
-directional_shadow_max_distance = 90.0
+[node name="Ambiente" parent="." instance=ExtResource("5")]
 
 [node name="Pista" type="Node3D" parent="."]
 script = ExtResource("2")

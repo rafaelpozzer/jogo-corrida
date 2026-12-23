@@ -24,11 +24,15 @@ const FOTOS := [
 ]
 
 var ativa := false
+## Vazio = todas. Uso: --fotos=frente,curva
+var _so: PackedStringArray = []
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	for argumento in OS.get_cmdline_user_args():
+		if argumento.begins_with("--fotos="):
+			_so = argumento.trim_prefix("--fotos=").split(",", false)
 		if argumento.begins_with("--captura="):
 			ativa = true
 			_executar.call_deferred(argumento.trim_prefix("--captura="))
@@ -48,6 +52,8 @@ func _executar(pasta: String) -> void:
 	var medidas := {}
 	var erros := 0
 	for foto: Array in FOTOS:
+		if not _so.is_empty() and foto[0] not in _so:
+			continue
 		if foto[2] == null:
 			do_jogo.make_current()
 		elif foto[2] is int:
@@ -73,6 +79,9 @@ func _executar(pasta: String) -> void:
 		await RenderingServer.frame_post_draw
 		if get_viewport().get_texture().get_image().save_png(pasta.path_join("%s_%s.png" % [foto[0], metodo])) != OK:
 			erros += 1
+	if not _so.is_empty():
+		get_tree().quit(1 if erros > 0 else 0)
+		return
 	var saida := FileAccess.open(pasta.path_join("medidas_%s.json" % metodo), FileAccess.WRITE)
 	if saida == null:
 		erros += 1

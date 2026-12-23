@@ -3,7 +3,7 @@
 Atualizado em 2026-12-23. Máximo de 80 linhas; reescrever, não acumular.
 
 **Fase atual:** 2 (Fatia bonita), aprovada em 2026-12-23. Fases 0 e 1 concluídas.
-Versão 0.1.3: pista com asfalto e grama de fotos reais, floresta, arquibancadas, pórtico e placas.
+Versão 0.1.4: luz de fim de tarde, céu com nuvens, correção de cor e reflexos da pista no carro.
 Pasta oficial: `C:\Jogos\corrida`.
 
 ## O que funciona
@@ -13,11 +13,13 @@ Pasta oficial: `C:\Jogos\corrida`.
 - Pista cinza de 1,66 km com zebra, grama, guard-rail e volta cronometrada. Piloto automático: 1:17.
 - Cenário: `construtor_cenario.gd` (chamado por `gerar_pista.gd`) faz guard-rail, arquibancadas, pórtico e placas; `pista.gd`
   monta tudo, espalha 1700 árvores e o público. Só visual: as colisões não mudaram.
+- Luz: `jogo/cenas/fim_de_tarde.tscn` (sol, neblina, cor), céu em `materiais/ceu.gdshader`, `scripts/pista/ambiente.gd` cria 10
+  pontos de reflexo que só o carro usa. Shader próprio novo precisa de `cor.gdshaderinc`, senão a cor sai errada na web.
 - Controles: botões, volante, inclinação, teclado e controle Bluetooth. Menu, painel, som e vibração.
 - Carro: `arte/carros/milano95/original.glb` → `bash tools/preparar_carro.sh` → `jogo/carros/milano95/`. Cores nos `.tres`.
   `visual_carro.gd` aplica o `.tres` com o nome do material, gira rodas e volante e acende o freio.
-- Capturas em `docs/capturas/`: 77 a 148 fps neste PC no modo Android e 58 a 168 no web (oscila entre
-  rodadas), até 119 draw calls e 245 mil triângulos. Download web comprimido: ver `index.pck`, cerca de 20 MB.
+- Capturas em `docs/capturas/`: 62 a 104 fps neste PC no modo Android e 66 a 120 no web (oscila entre
+  rodadas), até 117 draw calls e 245 mil triângulos. Download web comprimido: ver `index.pck`, cerca de 20 MB.
 
 ## O que o Rafael disse (2026-12-23)
 
@@ -26,14 +28,14 @@ Pasta oficial: `C:\Jogos\corrida`.
 
 ## Ainda não verificado
 
-- Fps da 0.1.3 no S22 com o carro e a pista novos.
+- Fps da 0.1.4 no S22 com carro, pista e luz novos.
 - Vibração e controle Bluetooth. Inclinação no navegador pode não funcionar.
 
 ## Próximo passo
 
-1. Item 6 do `ROADMAP.md`: luz de fim de tarde, céu, correção de cor e reflexos. Depois som, HUD e fantasma.
-2. Defeitos visuais a resolver com a luz: sombra azulada demais, que esverdeia o amarelo na web; interior escuro;
-   web muito mais contrastada que o Android; capô preto quase sem reflexo.
+1. Item 7 do `ROADMAP.md`: som do motor, HUD definitivo e contrarrelógio com fantasma. Depois item 8 e parar para aprovação.
+2. Defeitos visuais que sobraram: interior escuro e com textura borrada (limite do modelo); na web o carro quase não
+   reflete a pista e as árvores são mais claras que no Android; topo do painel pouco legível contra o céu (item 7).
 3. Ajuste de direção: `assistencias.gd`, `entrada_jogador.gd`, arquivo do carro e `camera_carro.gd`.
 4. Envio só de documentação: `[skip ci]` na mensagem do commit.
 

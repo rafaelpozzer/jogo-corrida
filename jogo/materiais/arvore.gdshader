@@ -1,4 +1,5 @@
 shader_type spatial;
+#include "res://materiais/cor.gdshaderinc"
 // Sem receber sombra: uma foto riscaria a outra com uma emenda escura.
 render_mode cull_disabled, shadows_disabled;
 // Duas fotos cruzadas por árvore. INSTANCE_CUSTOM: x = coluna do atlas, y = variação de tom.
@@ -34,8 +35,9 @@ void fragment() {
 	NORMAL = normalize(direita * r.x + cima * (r.y + 0.75) + frente * z * sign(perfil) * 0.6);
 	// Mais escura perto do chão e no miolo, onde a luz não chega.
 	float altura = 1.0 - fract(UV.y * 2.0);
-	ALBEDO = c.rgb * mix(0.55, 1.05, smoothstep(0.05, 0.6, altura)) * mix(vec3(0.8, 0.85, 0.8), vec3(1.3, 1.2, 0.95), variacao);
-	BACKLIGHT = ALBEDO * 0.35;
+	vec3 folha = ler_cor(c.rgb) * mix(0.55, 1.05, smoothstep(0.05, 0.6, altura)) * mix(vec3(0.8, 0.85, 0.8), vec3(1.3, 1.2, 0.95), variacao);
+	ALBEDO = sair_cor(folha);
+	BACKLIGHT = sair_cor(folha * 0.35);
 	ROUGHNESS = 0.85;
 	SPECULAR = 0.2;
 }

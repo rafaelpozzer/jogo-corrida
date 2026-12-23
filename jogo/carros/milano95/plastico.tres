@@ -5,6 +5,7 @@
 
 [resource]
 cull_mode = 2
+metallic_specular = 0.3
 albedo_texture = ExtResource("1")
 ao_enabled = true
 ao_texture = ExtResource("2")

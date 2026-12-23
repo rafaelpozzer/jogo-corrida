@@ -2,92 +2,92 @@
 	"fotos": {
 		"arquibancada": {
 			"draw_calls": 80,
-			"fisica_ms": 3.35,
-			"fps_sem_vsync": 103,
+			"fisica_ms": 2.25,
+			"fps_sem_vsync": 88,
 			"triangulos": 198422
 		},
 		"capo": {
-			"draw_calls": 85,
-			"fisica_ms": 2.42,
-			"fps_sem_vsync": 131,
-			"triangulos": 164369
+			"draw_calls": 81,
+			"fisica_ms": 3.29,
+			"fps_sem_vsync": 104,
+			"triangulos": 160665
 		},
 		"configuracoes": {
-			"draw_calls": 119,
-			"fisica_ms": 3.2,
-			"fps_sem_vsync": 161,
-			"triangulos": 167909
+			"draw_calls": 117,
+			"fisica_ms": 2.9,
+			"fps_sem_vsync": 119,
+			"triangulos": 166059
 		},
 		"creditos": {
-			"draw_calls": 95,
-			"fisica_ms": 3.99,
-			"fps_sem_vsync": 168,
-			"triangulos": 165277
+			"draw_calls": 93,
+			"fisica_ms": 5.32,
+			"fps_sem_vsync": 119,
+			"triangulos": 163427
 		},
 		"curva": {
 			"draw_calls": 91,
-			"fisica_ms": 2.47,
-			"fps_sem_vsync": 122,
+			"fisica_ms": 2.31,
+			"fps_sem_vsync": 98,
 			"triangulos": 168583
 		},
 		"detalhe": {
 			"draw_calls": 92,
-			"fisica_ms": 7.72,
-			"fps_sem_vsync": 108,
+			"fisica_ms": 3.23,
+			"fps_sem_vsync": 95,
 			"triangulos": 226239
 		},
 		"freio": {
 			"draw_calls": 91,
-			"fisica_ms": 3.37,
-			"fps_sem_vsync": 118,
-			"triangulos": 168583
+			"fisica_ms": 6.92,
+			"fps_sem_vsync": 85,
+			"triangulos": 168579
 		},
 		"frente": {
 			"draw_calls": 92,
-			"fisica_ms": 2.76,
-			"fps_sem_vsync": 100,
+			"fisica_ms": 2.8,
+			"fps_sem_vsync": 99,
 			"triangulos": 226243
 		},
 		"interior": {
-			"draw_calls": 94,
-			"fisica_ms": 2.34,
-			"fps_sem_vsync": 118,
-			"triangulos": 178491
+			"draw_calls": 95,
+			"fisica_ms": 2.36,
+			"fps_sem_vsync": 109,
+			"triangulos": 179408
 		},
 		"lado": {
-			"draw_calls": 98,
-			"fisica_ms": 2.57,
-			"fps_sem_vsync": 113,
-			"triangulos": 182487
+			"draw_calls": 103,
+			"fisica_ms": 2.8,
+			"fps_sem_vsync": 98,
+			"triangulos": 243179
 		},
 		"menu": {
-			"draw_calls": 94,
-			"fisica_ms": 3.2,
-			"fps_sem_vsync": 140,
-			"triangulos": 164913
+			"draw_calls": 92,
+			"fisica_ms": 2.9,
+			"fps_sem_vsync": 120,
+			"triangulos": 163063
 		},
 		"perseguicao": {
 			"draw_calls": 104,
-			"fisica_ms": 2.58,
-			"fps_sem_vsync": 58,
-			"triangulos": 244104
+			"fisica_ms": 2.53,
+			"fps_sem_vsync": 66,
+			"triangulos": 244108
 		},
 		"portico": {
 			"draw_calls": 80,
-			"fisica_ms": 2.82,
-			"fps_sem_vsync": 121,
-			"triangulos": 197478
+			"fisica_ms": 2.18,
+			"fps_sem_vsync": 99,
+			"triangulos": 197474
 		},
 		"traseira": {
-			"draw_calls": 98,
-			"fisica_ms": 2.76,
-			"fps_sem_vsync": 114,
-			"triangulos": 182187
+			"draw_calls": 99,
+			"fisica_ms": 2.8,
+			"fps_sem_vsync": 98,
+			"triangulos": 183112
 		},
 		"zebra": {
 			"draw_calls": 64,
-			"fisica_ms": 2.73,
-			"fps_sem_vsync": 136,
+			"fisica_ms": 2.27,
+			"fps_sem_vsync": 106,
 			"triangulos": 132849
 		}
 	},

@@ -27,6 +27,7 @@ func _ready() -> void:
 	add_child(raiz)
 	for no: MeshInstance3D in raiz.find_children("*", "MeshInstance3D"):
 		_aplicar_materiais(no)
+		no.layers = Ambiente.CAMADA_CARRO
 	_volante = raiz.get_node("Volante")
 	_volante_base = _volante.basis
 	var roda := raiz.get_node("Roda") as MeshInstance3D

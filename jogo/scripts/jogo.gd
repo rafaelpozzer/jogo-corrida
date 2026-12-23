@@ -4,6 +4,7 @@ extends Node3D
 @export var carro: Carro
 @export var pista: Pista
 @export var camera: CameraCarro
+@export var ambiente: Ambiente
 
 var _entrada := EntradaJogador.new()
 var _toque := ControlesToque.new()
@@ -29,6 +30,7 @@ func _ready() -> void:
 	for no: Node in [_painel, _toque, _botoes, _menu]:
 		tela.add_child(no)
 	_criar_botoes()
+	ambiente.criar_reflexos(pista.dados)
 	_entrada.carro = carro
 	_entrada.toque = _toque
 	_toque.visible = DisplayServer.is_touchscreen_available()

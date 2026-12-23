@@ -1,4 +1,5 @@
 shader_type spatial;
+#include "res://materiais/cor.gdshaderinc"
 // UV em metros: x = distância do centro, y = distância percorrida. A foto cobre 2 x 2 m.
 uniform sampler2D ruido : repeat_enable, filter_linear_mipmap;
 uniform sampler2D tom_foto : repeat_enable, filter_linear_mipmap_anisotropic;
@@ -29,7 +30,7 @@ void fragment() {
 	if (UV.y < 1.6) {
 		cor = mix(cor, vec3(mix(0.03, 0.62, mod(floor(UV.x / 0.8) + floor(UV.y / 0.8), 2.0))), gasta);
 	}
-	ALBEDO = cor;
+	ALBEDO = sair_cor(cor);
 	NORMAL_MAP = texture(relevo, UV * 0.5).rgb;
 	NORMAL_MAP_DEPTH = 0.9;
 	ROUGHNESS = 0.84 - 0.16 * trilhos - 0.1 * linha;

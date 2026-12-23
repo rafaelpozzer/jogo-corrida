@@ -26,3 +26,6 @@ Só acrescentar.
 | 2026-12-23 | GLB original guardado em `arte/`, fora do projeto Godot | O preparo pode ser refeito por script, sem pesar no jogo | Guardar só o resultado |
 | 2026-12-23 | Árvores são duas fotos cruzadas, tiradas no Blender dos modelos do Poly Haven | 1700 árvores com 4 triângulos cada; os modelos originais são pesados demais para o celular | Árvores 3D completas |
 | 2026-12-23 | Só o visual da pista mudou; colisões iguais às anteriores | O Rafael gostou da direção | Colisão seguindo o perfil do guard-rail |
+| 2026-12-23 | Céu desenhado por shader próprio | Sem download, leve e com a cor ajustável | Foto de céu (HDRI) |
+| 2026-12-23 | 10 pontos de reflexo fixos, calculados uma vez e vistos só pelo carro | Reflexo da pista na pintura sem custo por quadro relevante | Reflexo em tempo real |
+| 2026-12-23 | Curva de cor ACES; na web o sol tem 28% da força | AgX deixava o carro alaranjado; a web soma o sol depois da correção de cor e estoura | AgX, mesma luz nos dois |

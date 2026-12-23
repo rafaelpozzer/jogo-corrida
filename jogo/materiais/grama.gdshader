@@ -1,4 +1,5 @@
 shader_type spatial;
+#include "res://materiais/cor.gdshaderinc"
 // A foto cobre 2 x 2 m; duas escalas misturadas escondem a repetição.
 uniform sampler2D ruido : repeat_enable, filter_linear_mipmap;
 uniform sampler2D foto : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
@@ -17,8 +18,9 @@ void vertex() {
 void fragment() {
 	float medio = texture(ruido, chao * 0.05).r;
 	float largo = texture(ruido, chao * 0.007).r;
-	vec3 perto = texture(foto, chao * 0.5).rgb;
+	vec3 perto = ler_cor(texture(foto, chao * 0.5).rgb);
 	vec3 longe = texture(foto, mat2(vec2(0.8, 0.6), vec2(-0.6, 0.8)) * chao * 0.13).rgb;
+	longe = ler_cor(longe);
 	vec3 cor = mix(perto, longe, 0.35);
 	// A foto tem folhas secas: a maior parte vira grama verde, e o resto aparece em manchas.
 	float luz = dot(cor, vec3(0.3, 0.6, 0.1));
@@ -28,7 +30,7 @@ void fragment() {
 	// Terra batida encostada no asfalto.
 	float terra = beira * (1.0 - smoothstep(6.0, 7.6, abs(UV.x) + (medio - 0.5) * 2.4));
 	cor = mix(cor, vec3(0.3, 0.235, 0.16) * (0.35 + luz * 2.6), terra * 0.8);
-	ALBEDO = cor * (0.75 + 0.5 * medio);
+	ALBEDO = sair_cor(cor * (0.75 + 0.5 * medio));
 	NORMAL_MAP = texture(relevo, chao * 0.5).rgb;
 	NORMAL_MAP_DEPTH = 0.8;
 	ROUGHNESS = 0.95;

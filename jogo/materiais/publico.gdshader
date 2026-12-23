@@ -1,4 +1,5 @@
 shader_type spatial;
+#include "res://materiais/cor.gdshaderinc"
 // Vértice vermelho = roupa, preto = pele. INSTANCE_CUSTOM: rgb = roupa, a = tom de pele e ritmo.
 varying vec4 pessoa;
 
@@ -9,6 +10,6 @@ void vertex() {
 
 void fragment() {
 	vec3 pele = mix(vec3(0.075, 0.035, 0.02), vec3(0.5, 0.28, 0.18), pessoa.a);
-	ALBEDO = mix(pele, pessoa.rgb, step(0.5, COLOR.r));
+	ALBEDO = sair_cor(mix(pele, pessoa.rgb, step(0.5, COLOR.r)));
 	ROUGHNESS = 0.9;
 }
