@@ -24,6 +24,7 @@ var estabilidade := true
 var ajuda_direcao := true
 var automatico := true
 var vibracao := true
+var fantasma := true
 var volume := 0.8
 var camera := 0
 var recorde := 0.0
@@ -74,4 +75,4 @@ func aplicar(carro: Carro) -> void:
 
 func _campos() -> PackedStringArray:
 	return ["controle", "sensibilidade", "zona_morta", "curva", "abs_ligado", "tracao", "estabilidade",
-		"ajuda_direcao", "automatico", "vibracao", "volume", "camera", "recorde"]
+		"ajuda_direcao", "automatico", "vibracao", "fantasma", "volume", "camera", "recorde"]

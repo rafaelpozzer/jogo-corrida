@@ -15,6 +15,7 @@ const FOTOS := [
 	["freio", 0.3, Vector3(2.2, 1.2, 4.4), Vector3(0, 0.7, 0.4)],
 	["curva", 6.0, null, null],
 	["capo", 3.0, null, null],
+	["fantasma", 1.5, null, null],
 	["portico", 0.6, -22, Vector3(-3.0, 1.6, 22.0)],
 	["zebra", 0.6, 118, Vector3(-3.0, 1.1, 12.0)],
 	["arquibancada", 0.6, -4, Vector3(6.0, 2.2, 8.0)],
@@ -69,6 +70,9 @@ func _executar(pasta: String) -> void:
 			await _esperar_freada(do_jogo.carro)
 		if foto[0] == "capo":
 			do_jogo.modo = CameraCarro.Modo.CAPO
+		if foto[0] == "fantasma":
+			do_jogo.modo = CameraCarro.Modo.PERTO
+			(get_tree().current_scene.get("_fantasma") as Fantasma).demonstrar()
 		if foto[0] == "menu":
 			get_tree().current_scene.call("_pausar")
 		if foto[0] == "configuracoes":
@@ -79,6 +83,7 @@ func _executar(pasta: String) -> void:
 		await RenderingServer.frame_post_draw
 		if get_viewport().get_texture().get_image().save_png(pasta.path_join("%s_%s.png" % [foto[0], metodo])) != OK:
 			erros += 1
+	print("CAPTURA ", metodo, " ", JSON.stringify(medidas))
 	if not _so.is_empty():
 		get_tree().quit(1 if erros > 0 else 0)
 		return
@@ -92,7 +97,6 @@ func _executar(pasta: String) -> void:
 			"fotos": medidas,
 		}, "\t"))
 		saida.close()
-	print("CAPTURA ", metodo, " ", JSON.stringify(medidas))
 	get_tree().quit(1 if erros > 0 else 0)
 
 

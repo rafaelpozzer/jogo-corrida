@@ -29,3 +29,6 @@ Só acrescentar.
 | 2026-12-23 | Céu desenhado por shader próprio | Sem download, leve e com a cor ajustável | Foto de céu (HDRI) |
 | 2026-12-23 | 10 pontos de reflexo fixos, calculados uma vez e vistos só pelo carro | Reflexo da pista na pintura sem custo por quadro relevante | Reflexo em tempo real |
 | 2026-12-23 | Curva de cor ACES; na web o sol tem 28% da força | AgX deixava o carro alaranjado; a web soma o sol depois da correção de cor e estoura | AgX, mesma luz nos dois |
+| 2026-12-23 | Som do motor sintetizado em 7 giros, cada um com versão leve e forte | Sem download e sem licença de terceiros; na web não há efeitos ao vivo, então o timbre muda misturando camadas | Gravações gratuitas de motor |
+| 2026-12-23 | Fantasma grava posição 15 vezes por segundo e é comparado com o próprio tempo, não com o recorde | Arquivo pequeno, repete o caminho com menos de 30 cm de erro, e recorde antigo não tinha fantasma | Regravar os comandos e simular de novo |
+| 2026-12-23 | Partes fixas do painel são desenhadas uma vez só | O painel custava cerca de 1 ms por quadro | Redesenhar tudo a cada quadro |

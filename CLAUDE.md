@@ -84,6 +84,7 @@ Se algo não der para fazer com qualidade, diga cedo e proponha a melhor alterna
 - `bash tools/gerar_pista.sh`: regera a pista a partir de `jogo/ferramentas/gerar_pista.gd`.
 - `bash tools/preparar_arvores.sh`, `bash tools/preparar_texturas.sh`: refazem árvores (cerca de 3 min) e texturas a partir de
   `arte/polyhaven/` (fora do git; `node tools/baixar_polyhaven.mjs` baixa de novo).
+- `bash tools/gerar_sons.sh`: refaz todos os sons a partir de `jogo/ferramentas/gerar_sons.gd` (cerca de 5 s).
 - `bash tools/preparar_carro.sh`: refaz o carro no Blender a partir de `arte/` (cerca de 10 s).
 - `node tools/servir.mjs`: abre a versão web em http://localhost:8060.
 - Godot: `C:\Jogos\ferramentas\godot\Godot_v4.8-stable_win64_console.exe`; outro caminho pela variável `GODOT`.

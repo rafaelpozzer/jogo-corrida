@@ -3,6 +3,7 @@ extends Control
 ## Menu de início e pausa, com as telas de configurações e de créditos. Cada mudança é gravada na hora.
 
 signal dirigir
+signal recomecar
 
 const LARANJA := Color(0.95, 0.45, 0.05)
 
@@ -29,6 +30,7 @@ var _creditos := VBoxContainer.new()
 var _titulo: Label
 var _resumo: Label
 var _botao: Button
+var _recomecar: Button
 var _modos: Array[Button] = []
 var _dica: Label
 ## Funções que copiam o valor de Config para cada controle da tela.
@@ -61,6 +63,7 @@ func _ready() -> void:
 func abrir_pausa() -> void:
 	_titulo.text = "Pausa"
 	_botao.text = "Continuar"
+	_recomecar.show()
 	fechar_configuracoes()
 	show()
 
@@ -83,12 +86,16 @@ func fechar_configuracoes() -> void:
 	_creditos.hide()
 	_inicio.show()
 	_resumo.text = "Direção: %s. %s" % [_modo_atual()[1], _modo_atual()[2]]
+	if Config.recorde > 0.0:
+		_resumo.text = "Sua melhor volta: %s\n%s" % [Cronometro.formatar(Config.recorde), _resumo.text]
 
 
 func _montar_inicio() -> void:
-	_titulo = _rotulo(_inicio, "Treino livre", 46)
+	_titulo = _rotulo(_inicio, "Contrarrelógio", 46)
 	_titulo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_botao = _criar_botao(_inicio, "Dirigir", true, func() -> void: dirigir.emit())
+	_recomecar = _criar_botao(_inicio, "Recomeçar da largada", false, func() -> void: recomecar.emit())
+	_recomecar.hide()
 	_criar_botao(_inicio, "Configurações", false, abrir_configuracoes)
 	_criar_botao(_inicio, "Créditos", false, abrir_creditos)
 	_resumo = _rotulo(_inicio, "", 21)
@@ -111,7 +118,8 @@ func _montar_ajustes() -> void:
 	grade.add_theme_constant_override("v_separation", 12)
 	_ajustes.add_child(grade)
 	for item: Array in [["Freio ABS", "abs_ligado"], ["Controle de tração", "tracao"], ["Estabilidade", "estabilidade"],
-			["Ajuda na direção", "ajuda_direcao"], ["Câmbio automático", "automatico"], ["Vibração", "vibracao"]]:
+			["Ajuda na direção", "ajuda_direcao"], ["Câmbio automático", "automatico"], ["Vibração", "vibracao"],
+			["Fantasma", "fantasma"]]:
 		_criar_chave(grade, item[0], item[1])
 	var linha := HBoxContainer.new()
 	linha.add_theme_constant_override("separation", 14)

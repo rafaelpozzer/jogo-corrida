@@ -3,7 +3,7 @@
 Atualizado em 2026-12-23. Máximo de 80 linhas; reescrever, não acumular.
 
 **Fase atual:** 2 (Fatia bonita), aprovada em 2026-12-23. Fases 0 e 1 concluídas.
-Versão 0.1.4: luz de fim de tarde, céu com nuvens, correção de cor e reflexos da pista no carro.
+Versão 0.1.5: som do motor refeito, painel novo com mini-mapa e contrarrelógio com fantasma da melhor volta.
 Pasta oficial: `C:\Jogos\corrida`.
 
 ## O que funciona
@@ -15,11 +15,15 @@ Pasta oficial: `C:\Jogos\corrida`.
   monta tudo, espalha 1700 árvores e o público. Só visual: as colisões não mudaram.
 - Luz: `jogo/cenas/fim_de_tarde.tscn` (sol, neblina, cor), céu em `materiais/ceu.gdshader`, `scripts/pista/ambiente.gd` cria 10
   pontos de reflexo que só o carro usa. Shader próprio novo precisa de `cor.gdshaderinc`, senão a cor sai errada na web.
+- Som: `som_carro.gd` mistura camadas de `jogo/sons/` por giro e carga, mais troca, zebra e batida.
+- Painel: `painel.gd` (parte fixa separada da que muda), `mini_mapa.gd`, `botao_icone.gd`. "Recomeçar da largada" fica na pausa.
+- Fantasma: `volta_gravada.gd` (dados e arquivo) e `fantasma.gd` (grava, compara, mostra). Só volta válida e mais rápida
+  substitui. Um arquivo por pista e carro em `user://`. Desliga nas configurações.
 - Controles: botões, volante, inclinação, teclado e controle Bluetooth. Menu, painel, som e vibração.
 - Carro: `arte/carros/milano95/original.glb` → `bash tools/preparar_carro.sh` → `jogo/carros/milano95/`. Cores nos `.tres`.
   `visual_carro.gd` aplica o `.tres` com o nome do material, gira rodas e volante e acende o freio.
-- Capturas em `docs/capturas/`: 62 a 104 fps neste PC no modo Android e 66 a 120 no web (oscila entre
-  rodadas), até 117 draw calls e 245 mil triângulos. Download web comprimido: ver `index.pck`, cerca de 20 MB.
+- Capturas em `docs/capturas/`: 48 a 95 fps neste PC no modo Android e 61 a 91 no web (oscila muito entre
+  rodadas; medido antes de aliviar o painel), até 151 draw calls no menu e 248 mil triângulos. Download web comprimido: ver `index.pck`, cerca de 20 MB.
 
 ## O que o Rafael disse (2026-12-23)
 
@@ -28,14 +32,15 @@ Pasta oficial: `C:\Jogos\corrida`.
 
 ## Ainda não verificado
 
-- Fps da 0.1.4 no S22 com carro, pista e luz novos.
+- Fps no S22 com carro, pista, luz, painel e fantasma novos.
+- Som novo: medido (sem estouro nem estalo), mas ninguém ouviu ainda.
 - Vibração e controle Bluetooth. Inclinação no navegador pode não funcionar.
 
 ## Próximo passo
 
-1. Item 7 do `ROADMAP.md`: som do motor, HUD definitivo e contrarrelógio com fantasma. Depois item 8 e parar para aprovação.
+1. Item 8 do `ROADMAP.md`: teste da Fase 2 no S22 e parar para aprovação.
 2. Defeitos visuais que sobraram: interior escuro e com textura borrada (limite do modelo); na web o carro quase não
-   reflete a pista e as árvores são mais claras que no Android; topo do painel pouco legível contra o céu (item 7).
+   reflete a pista e as árvores são mais claras que no Android.
 3. Ajuste de direção: `assistencias.gd`, `entrada_jogador.gd`, arquivo do carro e `camera_carro.gd`.
 4. Envio só de documentação: `[skip ci]` na mensagem do commit.
 

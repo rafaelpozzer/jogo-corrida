@@ -1,5 +1,5 @@
 extends Node3D
-## Liga as peças do treino livre: carro, pista, entrada, câmera, painel e menu.
+## Liga as peças do contrarrelógio: carro, pista, entrada, câmera, painel, fantasma e menu.
 
 @export var carro: Carro
 @export var pista: Pista
@@ -11,13 +11,15 @@ var _toque := ControlesToque.new()
 var _painel := Painel.new()
 var _menu := Menu.new()
 var _relogio := Cronometro.new()
+## Entra na cena depois do cronômetro: no mesmo passo da física, lê o tempo já atualizado.
+var _fantasma := Fantasma.new()
 var _botoes := HBoxContainer.new()
 var _capotado := 0.0
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_PAUSABLE
-	for no: Node in [_entrada, _relogio]:
+	for no: Node in [_entrada, _relogio, _fantasma]:
 		add_child(no)
 	var som := SomCarro.new()
 	add_child(som)
@@ -36,12 +38,18 @@ func _ready() -> void:
 	_toque.visible = DisplayServer.is_touchscreen_available()
 	_painel.carro = carro
 	_painel.relogio = _relogio
+	_painel.fantasma = _fantasma
 	_relogio.iniciar(carro, pista.dados, Config.recorde)
+	_fantasma.iniciar(carro, _relogio, pista.dados)
+	_painel.criar_mapa(pista.dados)
 	_relogio.volta_fechada.connect(_ao_fechar_volta)
 	camera.modo = Config.camera as CameraCarro.Modo
 	Config.mudou.connect(func() -> void: Config.aplicar(carro))
 	Config.aplicar(carro)
 	_menu.dirigir.connect(_continuar)
+	_menu.recomecar.connect(func() -> void:
+		_voltar_a_largada()
+		_continuar())
 	_voltar_a_largada()
 	if Captura.ativa:
 		_preparar_captura()
@@ -135,13 +143,8 @@ func _criar_botoes() -> void:
 	_botoes.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	_botoes.position.y = 18
 	_botoes.add_theme_constant_override("separation", 12)
-	for item: Array in [["Pausa", _pausar], ["Câmera", _trocar_camera], ["Voltar à pista", _voltar_a_pista],
-			["Largada", _voltar_a_largada]]:
-		var b := Button.new()
-		b.text = item[0]
-		b.focus_mode = Control.FOCUS_NONE
-		b.custom_minimum_size = Vector2(120, 58)
-		b.add_theme_font_size_override("font_size", 19)
-		b.modulate.a = 0.72
+	for item: Array in [[BotaoIcone.Icone.PAUSA, _pausar], [BotaoIcone.Icone.CAMERA, _trocar_camera],
+			[BotaoIcone.Icone.VOLTAR, _voltar_a_pista]]:
+		var b := BotaoIcone.new(item[0])
 		b.pressed.connect(item[1])
 		_botoes.add_child(b)
