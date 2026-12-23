@@ -2,26 +2,26 @@
 
 Atualizado em 2026-12-23. Máximo de 80 linhas; reescrever, não acumular.
 
-**Fase atual:** 0 (Base), aprovada pelo Rafael e em execução. Pasta oficial: `C:\Jogos\corrida`.
+**Fase atual:** 0 (Base), construída; falta o teste do Rafael no celular. Pasta oficial: `C:\Jogos\corrida`.
 
 ## O que funciona
 
 - Cena simples: chão, sol com sombra, anel girando a 120 Hz com interpolação, fps, botão de toque.
 - `tools/capturar.sh` e `tools/exportar.sh`. Web testada no navegador deste PC (abre e o botão responde).
 - APK arm64 de 27 MB, assinado com chave de teste; assinatura verificada. Ainda não aberto em celular.
+- Automação do GitHub: gera e publica web e APK em cerca de 1 minuto. Site público testado neste PC a 61 fps.
+- Link web: https://rafaelpozzer.github.io/jogo-corrida/
+- APK: https://github.com/rafaelpozzer/jogo-corrida/releases/download/teste/corrida.apk
 - Medido neste PC a 1280x720: Mobile cerca de 265 fps, Compatibility cerca de 95 fps, até 14 draw calls.
 
 ## Tarefa em andamento
 
-- Publicar no GitHub. `.github/workflows/build.yml` está escrito e **nunca rodou**. Git local iniciado, sem commit.
+- Aguardando o Rafael abrir o link e o APK no Galaxy S22 e aprovar a Fase 0.
 
 ## Próximo passo
 
-1. Rafael conclui o login (`gh auth login`, aba "login GitHub" do terminal).
-2. Configurar o e-mail do commit como o noreply do GitHub (repositório público) e fazer o primeiro commit.
-3. Criar o repositório público, ativar Pages com origem "GitHub Actions" e gravar o segredo `CHAVE_TESTE_B64`
-   (base64 de `C:\Jogos\ferramentas\godot\editor_data\keystores\debug.keystore`).
-4. Enviar, acompanhar a automação, testar o link e mandar link e APK para o Rafael.
+1. Se algo falhar no celular, corrigir. Se aprovar, marcar a fase no `ROADMAP.md` e apresentar o plano da Fase 1.
+2. Envio só de documentação: usar `[skip ci]` na mensagem do commit para não gerar build à toa.
 
 ## Respostas do Rafael
 

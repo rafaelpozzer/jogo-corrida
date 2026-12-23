@@ -14,7 +14,7 @@ Ao fim de cada fase: build, link, até 10 linhas do que testar e parar até o Ra
 - [x] Cena simples: chão, luz, objeto girando, contador de fps, botão de toque
 - [x] Comando de captura: salva imagem em `docs/capturas/` com fps, draw calls e triângulos
 - [x] Exportar web (sem threads) e APK neste PC
-- [ ] Repositório no GitHub e GitHub Actions gerando web (Pages) e APK
+- [x] Repositório no GitHub e GitHub Actions gerando web (Pages) e APK
 - [ ] Teste no celular pelos dois caminhos
 
 ## Fase 1. Direção — passa se: gostoso dirigir por 10 minutos
