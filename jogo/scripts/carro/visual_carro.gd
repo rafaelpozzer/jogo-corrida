@@ -45,6 +45,10 @@ func _process(_dt: float) -> void:
 		no.rotation = Vector3(0, -r.esterco, 0)
 		(no.get_child(0) as Node3D).rotation.x = -r.giro
 	_volante.basis = _volante_base * Basis(Vector3.UP, -carro.rodas[0].esterco * RELACAO_VOLANTE)
+	_acender_freio()
+
+
+func _acender_freio() -> void:
 	var freando := carro.entrada.freio > 0.05 and carro.transmissao.marcha >= 0
 	for m in _luzes_freio:
 		m.emission_energy_multiplier = FREIO if freando else LANTERNA

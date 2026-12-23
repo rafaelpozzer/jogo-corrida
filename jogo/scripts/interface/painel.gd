@@ -19,6 +19,7 @@ const VERMELHO_EM := 0.92
 var carro: Carro
 var relogio: Cronometro
 var fantasma: Fantasma
+var adversarios: Adversarios
 
 var _aviso := ""
 var _tempo_aviso := 0.0
@@ -48,7 +49,7 @@ func criar_mapa(dados: DadosPista) -> void:
 	mapa.position = CANTO + Vector2(22, 170)
 	mapa.size = Vector2(LARGURA - 44, 112)
 	add_child(mapa)
-	mapa.iniciar(dados, carro, fantasma)
+	mapa.iniciar(dados, carro, fantasma, adversarios)
 
 
 func avisar(texto: String, segundos := 4.0) -> void:

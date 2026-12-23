@@ -19,6 +19,11 @@ const FOTOS := [
 	["portico", 0.6, -22, Vector3(-3.0, 1.6, 22.0)],
 	["zebra", 0.6, 118, Vector3(-3.0, 1.1, 12.0)],
 	["arquibancada", 0.6, -4, Vector3(6.0, 2.2, 8.0)],
+	["largada", 1.5, null, null],
+	["pelotao", 5.0, null, null],
+	["adversarios", 0.3, Vector3(4.6, 1.8, -1.5), Vector3(-1.5, 0.4, -9.0)],
+	["pelotao_curva", 6.0, null, null],
+	["inicio", 0.5, null, null],
 	["menu", 0.5, null, null],
 	["configuracoes", 0.5, null, null],
 	["creditos", 0.5, null, null],
@@ -73,6 +78,12 @@ func _executar(pasta: String) -> void:
 		if foto[0] == "fantasma":
 			do_jogo.modo = CameraCarro.Modo.PERTO
 			(get_tree().current_scene.get("_fantasma") as Fantasma).demonstrar()
+		if foto[0] == "largada" or (foto[0] == "pelotao" and "pelotao" in _so):
+			do_jogo.modo = CameraCarro.Modo.PERTO
+			(get_tree().current_scene.get("_fantasma") as Fantasma).parar_demonstracao()
+			get_tree().current_scene.call("trocar_modo", true)
+		if foto[0] == "inicio":
+			get_tree().current_scene.get("_menu").call("abrir_inicio")
 		if foto[0] == "menu":
 			get_tree().current_scene.call("_pausar")
 		if foto[0] == "configuracoes":

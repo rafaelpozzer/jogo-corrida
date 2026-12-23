@@ -10,11 +10,13 @@ var _origem := Vector2.ZERO
 var _pontos := Control.new()
 var _carro: Carro
 var _fantasma: Fantasma
+var _adversarios: Adversarios
 
 
-func iniciar(dados: DadosPista, carro: Carro, fantasma: Fantasma) -> void:
+func iniciar(dados: DadosPista, carro: Carro, fantasma: Fantasma, adversarios: Adversarios) -> void:
 	_carro = carro
 	_fantasma = fantasma
+	_adversarios = adversarios
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_pontos.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_pontos)
@@ -44,6 +46,8 @@ func _draw() -> void:
 func _desenhar_pontos() -> void:
 	if _fantasma.visible or _fantasma.tem_diferenca():
 		_pontos.draw_circle(_na_tela(_fantasma.global_position), 5.0, Color(0.45, 0.85, 1.0), true, -1.0, true)
+	for c in _adversarios.carros:
+		_pontos.draw_circle(_na_tela(c.global_position), 4.5, Color(1, 1, 1), true, -1.0, true)
 	var p := _na_tela(_carro.global_position)
 	_pontos.draw_circle(p, 7.5, Color(0, 0, 0, 0.6), true, -1.0, true)
 	_pontos.draw_circle(p, 5.5, Painel.LARANJA, true, -1.0, true)

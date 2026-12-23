@@ -78,9 +78,9 @@ Se algo não der para fazer com qualidade, diga cedo e proponha a melhor alterna
 
 ## Comandos (Git Bash, na raiz)
 
-- `bash tools/capturar.sh`: capturas e medidas nos dois renderizadores (cerca de 40 s).
+- `bash tools/capturar.sh`: capturas e medidas nos dois renderizadores (cerca de 2 min; `METODOS=mobile` roda só um).
 - `bash tools/exportar.sh [web|android]`: gera `build/web` e `build/corrida.apk` (cerca de 30 s cada).
-- `bash tools/testar.sh`: física, pista e jogo com toques simulados (cerca de 20 s). Rodar após mexer em física ou entrada.
+- `bash tools/testar.sh`: física, pista e jogo com toques simulados (cerca de 1 min). Rodar após mexer em física ou entrada.
 - `bash tools/gerar_pista.sh`: regera a pista a partir de `jogo/ferramentas/gerar_pista.gd`.
 - `bash tools/preparar_arvores.sh`, `bash tools/preparar_texturas.sh`: refazem árvores (cerca de 3 min) e texturas a partir de
   `arte/polyhaven/` (fora do git; `node tools/baixar_polyhaven.mjs` baixa de novo).

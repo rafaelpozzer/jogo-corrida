@@ -13,6 +13,8 @@ var ultima := 0.0
 var melhor := 0.0
 var voltas := 0
 var valida := true
+## Falso na corrida: com outros carros na pista, a volta não vira recorde.
+var vale_recorde := true
 
 var _setor := 0
 
@@ -58,7 +60,7 @@ func _physics_process(dt: float) -> void:
 func _fechar() -> void:
 	voltas += 1
 	ultima = tempo
-	var recorde := valida and (melhor <= 0.0 or tempo < melhor)
+	var recorde := vale_recorde and valida and (melhor <= 0.0 or tempo < melhor)
 	if recorde:
 		melhor = tempo
 	volta_fechada.emit(tempo, valida, recorde)

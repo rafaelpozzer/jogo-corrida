@@ -1,5 +1,5 @@
 extends Node3D
-## Liga as peças do contrarrelógio: carro, pista, entrada, câmera, painel, fantasma e menu.
+## Liga as peças do jogo (carro, pista, entrada, câmera, painel, fantasma, menu) e troca entre corrida e contrarrelógio.
 
 @export var carro: Carro
 @export var pista: Pista
@@ -13,13 +13,14 @@ var _menu := Menu.new()
 var _relogio := Cronometro.new()
 ## Entra na cena depois do cronômetro: no mesmo passo da física, lê o tempo já atualizado.
 var _fantasma := Fantasma.new()
+var _adversarios := Adversarios.new()
 var _botoes := HBoxContainer.new()
 var _capotado := 0.0
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_PAUSABLE
-	for no: Node in [_entrada, _relogio, _fantasma]:
+	for no: Node in [_entrada, _relogio, _fantasma, _adversarios]:
 		add_child(no)
 	var som := SomCarro.new()
 	add_child(som)
@@ -39,6 +40,8 @@ func _ready() -> void:
 	_painel.carro = carro
 	_painel.relogio = _relogio
 	_painel.fantasma = _fantasma
+	_painel.adversarios = _adversarios
+	_adversarios.iniciar(pista.dados, carro)
 	_relogio.iniciar(carro, pista.dados, Config.recorde)
 	_fantasma.iniciar(carro, _relogio, pista.dados)
 	_painel.criar_mapa(pista.dados)
@@ -47,6 +50,12 @@ func _ready() -> void:
 	Config.mudou.connect(func() -> void: Config.aplicar(carro))
 	Config.aplicar(carro)
 	_menu.dirigir.connect(_continuar)
+	_menu.correr.connect(func() -> void:
+		trocar_modo(true)
+		_continuar())
+	_menu.contrarrelogio.connect(func() -> void:
+		trocar_modo(false)
+		_continuar())
 	_menu.recomecar.connect(func() -> void:
 		_voltar_a_largada()
 		_continuar())
@@ -61,7 +70,18 @@ func _preparar_captura() -> void:
 	_menu.hide()
 	_toque.show()
 	_entrada.ativa = false
-	add_child(PilotoAutomatico.new(carro, pista.dados))
+	var piloto := PilotoAutomatico.new(carro, pista.dados)
+	piloto.outros = _adversarios.carros
+	add_child(piloto)
+
+
+func trocar_modo(corrida: bool) -> void:
+	if not corrida:
+		_adversarios.recolher()
+	_adversarios.ativo = corrida
+	_relogio.vale_recorde = not corrida
+	_fantasma.ativo = not corrida
+	_voltar_a_largada()
 
 
 func _continuar() -> void:
@@ -105,7 +125,11 @@ func _physics_process(dt: float) -> void:
 
 
 func _voltar_a_largada() -> void:
-	carro.reposicionar(pista.largada())
+	if _adversarios.ativo:
+		_adversarios.alinhar()
+		carro.reposicionar(_adversarios.vaga_do_jogador())
+	else:
+		carro.reposicionar(pista.largada())
 	_depois_de_mover()
 
 

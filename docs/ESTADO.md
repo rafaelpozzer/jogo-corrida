@@ -2,8 +2,8 @@
 
 Atualizado em 2026-12-23. Máximo de 80 linhas; reescrever, não acumular.
 
-**Fase atual:** Fases 0, 1 e 2 concluídas e aprovadas (2026-12-23). Fase 3 (Corrida) ainda não autorizada a começar.
-Versão 0.1.5: som do motor refeito, painel novo com mini-mapa e contrarrelógio com fantasma da melhor volta.
+**Fase atual:** Fase 3 (Corrida), autorizada em 2026-12-23. Tarefa 1 pronta no código, esperando o fps no S22.
+Versão 0.2.0: botão "Corrida com 7 adversários" no menu, além do contrarrelógio.
 Pasta oficial: `C:\Jogos\corrida`.
 
 ## O que funciona
@@ -19,11 +19,15 @@ Pasta oficial: `C:\Jogos\corrida`.
 - Painel: `painel.gd` (parte fixa separada da que muda), `mini_mapa.gd`, `botao_icone.gd`. "Recomeçar da largada" fica na pausa.
 - Fantasma: `volta_gravada.gd` (dados e arquivo) e `fantasma.gd` (grava, compara, mostra). Só volta válida e mais rápida
   substitui. Um arquivo por pista e carro em `user://`. Desliga nas configurações.
+- Corrida: `scripts/corrida/adversarios.gd` cria 7 carros, alinha no grid (jogador em último) e recoloca quem ficar preso.
+  `piloto_automatico.gd` tem faixa, `outros` (freia atrás de quem está à frente) e `a_cada`. Ainda não ultrapassa, não há
+  contagem, posição nem chegada (tarefas 3 e 4). `visual_adversario.gd` troca para malha leve além de 34 m.
+  `testes/medir_fisica.tscn` mede o custo da física (fora do `testar.sh`).
 - Controles: botões, volante, inclinação, teclado e controle Bluetooth. Menu, painel, som e vibração.
 - Carro: `arte/carros/milano95/original.glb` → `bash tools/preparar_carro.sh` → `jogo/carros/milano95/`. Cores nos `.tres`.
   `visual_carro.gd` aplica o `.tres` com o nome do material, gira rodas e volante e acende o freio.
-- Capturas em `docs/capturas/`: 48 a 95 fps neste PC no modo Android e 61 a 91 no web (oscila muito entre
-  rodadas; medido antes de aliviar o painel), até 151 draw calls no menu e 248 mil triângulos. Download web comprimido: ver `index.pck`, cerca de 20 MB.
+- Capturas em `docs/capturas/`: ver `medidas_*.json`. Com 8 carros: cerca de 137 draw calls e 355 mil triângulos no modo Android,
+  186 no modo web; 62 a 79 fps neste PC. No navegador de verdade, a corrida parada na largada deu 31 fps (versão de depuração). Download web comprimido: cerca de 20 MB.
 
 ## O que o Rafael disse (2026-12-23)
 
@@ -32,13 +36,14 @@ Pasta oficial: `C:\Jogos\corrida`.
 
 ## Ainda não verificado
 
-- Fps no S22 com carro, pista, luz, painel e fantasma novos.
+- Fps no S22 com 8 carros (e o da 0.1.5, nunca informado). Fps da corrida no navegador do celular (deve ser baixo: 31 no PC).
 - Som novo: medido (sem estouro nem estalo), mas ninguém ouviu ainda.
 - Vibração e controle Bluetooth. Inclinação no navegador pode não funcionar.
 
 ## Próximo passo
 
-1. Quando o Rafael mandar, item 1 da Fase 3 no `ROADMAP.md`: oito carros na pista e medir fps no S22 (é o maior risco).
+1. Rafael informa o fps no S22 na corrida (largada e reta das arquibancadas). Abaixo de 60: reduzir `SUBPASSOS` da roda nos
+   adversários, depois a troca de malha para mais perto. Se estiver bom: tarefa 2 (batidas entre carros).
 2. Defeitos visuais que sobraram: interior escuro e com textura borrada (limite do modelo); na web o carro quase não
    reflete a pista e as árvores são mais claras que no Android.
 3. Ajuste de direção: `assistencias.gd`, `entrada_jogador.gd`, arquivo do carro e `camera_carro.gd`.

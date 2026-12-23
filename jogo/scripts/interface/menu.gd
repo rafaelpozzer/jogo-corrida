@@ -2,7 +2,10 @@ class_name Menu
 extends Control
 ## Menu de início e pausa, com as telas de configurações e de créditos. Cada mudança é gravada na hora.
 
+## Continua de onde parou.
 signal dirigir
+signal correr
+signal contrarrelogio
 signal recomecar
 
 const LARANJA := Color(0.95, 0.45, 0.05)
@@ -29,8 +32,8 @@ var _ajustes := VBoxContainer.new()
 var _creditos := VBoxContainer.new()
 var _titulo: Label
 var _resumo: Label
-var _botao: Button
-var _recomecar: Button
+var _so_inicio: Array[Button] = []
+var _so_pausa: Array[Button] = []
 var _modos: Array[Button] = []
 var _dica: Label
 ## Funções que copiam o valor de Config para cada controle da tela.
@@ -57,13 +60,24 @@ func _ready() -> void:
 	_montar_inicio()
 	_montar_ajustes()
 	_montar_creditos()
-	fechar_configuracoes()
+	abrir_inicio()
+
+
+func abrir_inicio() -> void:
+	_titulo.text = "Como você quer dirigir?"
+	_mostrar_botoes(false)
 
 
 func abrir_pausa() -> void:
 	_titulo.text = "Pausa"
-	_botao.text = "Continuar"
-	_recomecar.show()
+	_mostrar_botoes(true)
+
+
+func _mostrar_botoes(pausa: bool) -> void:
+	for b in _so_inicio:
+		b.visible = not pausa
+	for b in _so_pausa:
+		b.visible = pausa
 	fechar_configuracoes()
 	show()
 
@@ -91,11 +105,17 @@ func fechar_configuracoes() -> void:
 
 
 func _montar_inicio() -> void:
-	_titulo = _rotulo(_inicio, "Contrarrelógio", 46)
+	_titulo = _rotulo(_inicio, "", 46)
 	_titulo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_botao = _criar_botao(_inicio, "Dirigir", true, func() -> void: dirigir.emit())
-	_recomecar = _criar_botao(_inicio, "Recomeçar da largada", false, func() -> void: recomecar.emit())
-	_recomecar.hide()
+	_so_inicio = [
+		_criar_botao(_inicio, "Corrida com 7 adversários", true, func() -> void: correr.emit()),
+		_criar_botao(_inicio, "Contrarrelógio", false, func() -> void: contrarrelogio.emit()),
+	]
+	_so_pausa = [
+		_criar_botao(_inicio, "Continuar", true, func() -> void: dirigir.emit()),
+		_criar_botao(_inicio, "Recomeçar da largada", false, func() -> void: recomecar.emit()),
+		_criar_botao(_inicio, "Trocar de modo", false, abrir_inicio),
+	]
 	_criar_botao(_inicio, "Configurações", false, abrir_configuracoes)
 	_criar_botao(_inicio, "Créditos", false, abrir_creditos)
 	_resumo = _rotulo(_inicio, "", 21)

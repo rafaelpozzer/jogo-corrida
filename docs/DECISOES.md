@@ -32,3 +32,6 @@ Só acrescentar.
 | 2026-12-23 | Som do motor sintetizado em 7 giros, cada um com versão leve e forte | Sem download e sem licença de terceiros; na web não há efeitos ao vivo, então o timbre muda misturando camadas | Gravações gratuitas de motor |
 | 2026-12-23 | Fantasma grava posição 15 vezes por segundo e é comparado com o próprio tempo, não com o recorde | Arquivo pequeno, repete o caminho com menos de 30 cm de erro, e recorde antigo não tinha fantasma | Regravar os comandos e simular de novo |
 | 2026-12-23 | Partes fixas do painel são desenhadas uma vez só | O painel custava cerca de 1 ms por quadro | Redesenhar tudo a cada quadro |
+| 2026-12-23 | Adversário usa malha leve além de 34 m e sombra simplificada (4249 triângulos) | Cerca de 40 draw calls e 107 mil triângulos a mais com 7 carros; sombra mais simples que isso se desmancha | Carro completo sempre |
+| 2026-12-23 | Adversários têm a mesma física do jogador; os pilotos decidem 30 vezes por segundo | Corrida justa e batidas coerentes; custo de 1 a 2 ms por passo neste PC | Carros sobre trilhos |
+| 2026-12-23 | Corrida e contrarrelógio são botões separados; volta de corrida não vale recorde nem fantasma | Outros carros atrapalham a volta e o tempo não seria comparável | Um modo só |

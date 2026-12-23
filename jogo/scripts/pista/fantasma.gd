@@ -14,6 +14,14 @@ var dados: DadosPista
 var melhor: VoltaGravada
 ## Segundos atrás (positivo) ou à frente (negativo) do fantasma.
 var diferenca := 0.0
+## Falso na corrida: não grava nem aparece.
+var ativo := true:
+	set(valor):
+		ativo = valor
+		_atual = null
+		_indice = -1
+		if not ativo:
+			hide()
 
 var _atual: VoltaGravada
 var _passos := 0
@@ -34,7 +42,7 @@ func iniciar(c: Carro, r: Cronometro, d: DadosPista) -> void:
 
 
 func tem_diferenca() -> bool:
-	return Config.fantasma and (_demonstrando or (melhor != null and relogio.em_volta and _indice > 0))
+	return ativo and Config.fantasma and (_demonstrando or (melhor != null and relogio.em_volta and _indice > 0))
 
 
 ## Só para as capturas: um fantasma parado no ritmo do carro, sem gravar nada.
@@ -43,8 +51,12 @@ func demonstrar() -> void:
 	diferenca = -0.312
 
 
+func parar_demonstracao() -> void:
+	_demonstrando = false
+
+
 func _physics_process(_dt: float) -> void:
-	if relogio == null or _demonstrando:
+	if relogio == null or _demonstrando or not ativo:
 		return
 	if not relogio.em_volta:
 		_atual = null
@@ -68,7 +80,7 @@ func _physics_process(_dt: float) -> void:
 
 
 func _process(_dt: float) -> void:
-	if relogio == null:
+	if relogio == null or not ativo:
 		return
 	if _demonstrando:
 		global_transform = dados.posicao_em(relogio.indice + 6, -2.4)
